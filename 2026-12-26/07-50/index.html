@@ -1,123 +1,880 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>每日新闻早报｜12月26日 · 2026-12-26</title>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    var t = localStorage.getItem('dn-theme');
+    if (t === 'light' || t === 'night' || t === 'paper') d.setAttribute('data-theme', t);
+  } catch (e) { /* 隐私模式 / 禁用存储：留在默认 light */ }
+})();
+</script>
 <style>
-* { box-sizing: border-box; }
-body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; margin: 0;
-       background: #f4f7fc; color: #1b2b45; line-height: 1.75; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px 40px; }
-.hd { background: #0b3b95; color: #fff; border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
-.hd h1 { font-size: 19px; margin: 0 0 4px; }
-.hd p { font-size: 12px; opacity: .9; margin: 0; }
-.card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px #d9e2f0; }
-audio { width: 100%; margin: 6px 0 4px; }
-h2 { font-size: 16px; color: #0b3b95; margin: 0 0 8px; }
-h3 { font-size: 14px; color: #eb5e20; margin: 16px 0 6px; border-left: 3px solid #eb5e20; padding-left: 8px; }
-.meta { font-size: 12px; color: #667a99; }
-.sum { background: #eff4fb; border-left: 3px solid #0b3b95; padding: 8px 10px; border-radius: 6px; font-size: 13px; margin: 8px 0; }
-a { color: #0b3b95; text-decoration: none; }
-ol { list-style: none; padding: 0; margin: 0; }
-li { padding: 12px 0; border-top: 1px solid #e3ebf6; }
-li:first-child { border-top: 0; }
-.it-title { font-weight: 700; font-size: 15px; }
-.it-body { font-size: 14px; margin-top: 4px; }
-.it-src { font-size: 12px; color: #667a99; margin-top: 4px; }
-.it-link { font-size: 12px; word-break: break-all; }
-.nav { display: flex; justify-content: space-between; margin-top: 14px; font-size: 13px; }
-.nav a { background: #eff4fb; padding: 8px 12px; border-radius: 8px; }
+/* ============================================================
+   tokens.css · 每日新闻在线收听页 · 设计 Token v2.0
+   日期：2026-12-26 ｜ 配套：设计规范_v2.md 第二节、第三节（与本文档一一对应）
+   用法：整段内联在 <style> 开头，或拼在 page.css 前面；组件 CSS 只引用变量，不写 hex。
+   数量：共 59 个 Token = 结构 Token 45 个（:root）+ 主题色 14 个（每主题各一份）。
+
+   v2.0（R2 三主题风格级差异）：
+   - 结构 Token（字体、字号、行高、字距、圆角、边框粗细、强调条粗细、卡片内边距/间距、分区间距、行宽）
+     默认值在 :root（= light 主题），night / paper 在各自 html[data-theme="…"] 块覆盖（下方 3、4 节）。
+   - 因此「换主题」不只是换颜色：三主题在版式/造型上也有差异；组件规则只引用变量，
+     per-theme 的结构细则（6c 节）写在 page.css，不在本文件。
+   - 手机块（5 节）按 :root / light / night / paper 分别覆盖，避免高优先级的主题块盖掉 :root。
+   新增主题：复制一个 html[data-theme="…"] 块覆盖同名变量即可，无需改组件规则。
+   ============================================================ */
+
+/* ---------- 1. 结构 Token（light 为默认值；三主题差异见 3、4 节） ---------- */
+:root {
+  /* 字体角色（只用系统字体，不引外网字体） */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-display: var(--font);   /* H1 / H2 / 音频卡标题；paper 切衬线 */
+  --font-reading: var(--font);   /* 新闻全文；paper 切衬线 */
+
+  /* 字号（桌面值；≤640px 见文末响应式块） */
+  --fs-h1: 32px;    /* 页面主标题 */
+  --fs-h2: 22px;    /* 主题分区标题 */
+  --fs-h3: 19px;    /* 新闻标题 */
+  --fs-lead: 17px;  /* 新闻全文 */
+  --fs-body: 16px;  /* 新闻概况 / 今日导语 */
+  --fs-ui: 14px;    /* 按钮 / 主题 chip / 页脚链接 */
+  --fs-sm: 13px;    /* 来源 / 日期 / 元信息 / 音频说明 */
+  --fs-xs: 12px;    /* 序号 / 标签 */
+
+  /* 行高 */
+  --lh-tight: 1.25;
+  --lh-title: 1.45;
+  --lh-body: 1.7;
+  --lh-reading: 1.85;
+
+  /* 字距（v2 新增；paper 标题拉开、kicker 大字距） */
+  --ls-display: 0;    /* .site-title / .topic-title */
+  --ls-kicker: 0;     /* .site-kicker */
+
+  /* 间距阶（4px 基准） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* 圆角（light 现代扁平：中等圆角；night 大圆角胶囊；paper 方角） */
+  --radius: 12px;        /* 新闻卡 / 音频卡 / 目录项 */
+  --radius-sm: 8px;      /* 按钮 / 分区标题带 / 导语卡 */
+  --radius-xs: 6px;      /* 标签 / 序号 */
+  --radius-pill: 999px;  /* 主题切换器轨道与 chip */
+  --radius-drawer: 0 8px 8px 0; /* 展开抽屉（左直右圆；night 四角圆；paper 直角） */
+  --radius-band: 8px;    /* 分区标题带 / 导语卡（night 胶囊；paper 直角） */
+
+  /* 边框与强调条粗细（light 1px 发丝线 + 4px 竖条；night 2px 粗线；paper 1px 细线 + 无竖条） */
+  --border-w: 1px;       /* 卡片 / 切换器 / 控件描边统一粗细 */
+  --accent-bar-w: 4px;   /* 音频卡 / 导语卡 / 分区标题带 左侧强调条 */
+  --drawer-bar-w: 3px;   /* 展开抽屉左侧强调条 */
+
+  /* 间距密度（light 24 / 12 / 40；night 28 / 16 / 48；paper 22 / 10 / 36） */
+  --card-pad: 24px;      /* .news-card 内边距（桌面） */
+  --card-gap: 12px;      /* 新闻卡之间的间距 */
+  --block-gap: 40px;     /* 主题分区之间的间距 */
+
+  /* 布局与触控（三主题一致） */
+  --page-max: 800px;     /* 页面最大内容宽度 */
+  --page-pad: 24px;      /* 桌面左右留白；≤640px 为 16px */
+  --tap: 44px;           /* 所有按钮 / chip 最小高度与宽度；粗指针 48px 见 page.css 第 8 节 */
+  --measure: 68ch;       /* 全文行宽上限（paper 62ch） */
+
+  /* 动效（只过渡颜色，150ms） */
+  --dur: 150ms;
+  --ease: ease;
+
+  /* 默认 color-scheme（浅色） */
+  color-scheme: light;
+}
+
+/* ---------- 2. 默认主题 light · 纸白·靛蓝（兜底：无 data-theme 时也生效）
+   风格：现代编辑风——中等圆角、1px 发丝线、4px 竖条、无字距、常规密度。
+   结构 Token 全部取自 :root 默认值，本块不重复声明（只声明 14 个颜色）。 ---------- */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* 表面阶梯 */
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+
+  /* 文字 */
+  --text: #111827;
+  --muted: #5B6472;
+
+  /* 强调色（唯一行动色） */
+  --accent: #1D4ED8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E8EEFC;
+  --accent-hover: #1E40AF;
+
+  /* 边框与焦点 */
+  --border: #D5DDE8;          /* 仅装饰：卡片/轨道 1px 分隔（约 1.37:1） */
+  --control-border: #7A8698;  /* 控件边界：surface 3.69 / surface-2 3.28 / bg 3.41 */
+  --focus-ring: #0B63CE;      /* 焦点环：surface 5.69 / surface-2 5.06 / bg 5.26 */
+
+  /* 状态色（保留：仅「突发」标签用） */
+  --live: #C62828;
+  --live-soft: #FBEAEA;
+}
+
+/* ---------- 3. 主题 night · 夜深·墨蓝（夜读；color-scheme: dark）
+   风格：夜间阅读——大圆角与胶囊带、2px 粗线、6px 竖条、字号行距略增、宽裕密度。
+   只覆盖与 light 不同的结构 Token，其余继承 :root。 ---------- */
+html[data-theme="night"] {
+  color-scheme: dark;
+
+  /* 颜色 */
+  --bg: #0F141A;
+  --surface: #161C24;
+  --surface-2: #1E2630;
+
+  --text: #E7ECF3;
+  --muted: #9BA7B6;
+
+  --accent: #8AB4F8;
+  --accent-ink: #0B1220;
+  --accent-soft: #1C2B3F;
+  --accent-hover: #A8C7FA;
+
+  --border: #2B3542;
+  --control-border: #667588;  /* surface 3.64 / surface-2 3.25 / bg 3.93 */
+  --focus-ring: #A8C7FA;      /* surface 9.97 / surface-2 8.88 / bg 10.76 */
+
+  --live: #FF8A80;
+  --live-soft: #3A2020;
+
+  /* 结构：大圆角 / 胶囊 / 粗线 */
+  --radius: 24px;
+  --radius-sm: 999px;
+  --radius-xs: 999px;
+  --radius-drawer: 18px;
+  --radius-band: 999px;
+  --border-w: 2px;
+  --accent-bar-w: 6px;
+  --drawer-bar-w: 6px;
+
+  /* 结构：排印与密度 */
+  --ls-display: 0.02em;
+  --ls-kicker: 0.12em;
+  --card-pad: 28px;
+  --card-gap: 16px;
+  --block-gap: 48px;
+  --fs-h1: 34px;
+  --fs-h2: 23px;
+  --fs-h3: 20px;
+  --fs-lead: 18px;
+  --lh-title: 1.5;
+  --lh-body: 1.8;
+  --lh-reading: 1.95;
+}
+
+/* ---------- 4. 主题 paper · 宣纸·朱砂（纸墨；color-scheme: light）
+   风格：报刊书卷——全衬线、方角、细线 + 双线分隔、居中刊头、印章式标签、透明方按钮、窄行宽。
+   只覆盖与 light 不同的结构 Token，其余继承 :root。 ---------- */
+html[data-theme="paper"] {
+  color-scheme: light;
+
+  /* 颜色 */
+  --bg: #F4EDE0;
+  --surface: #FCF8F0;
+  --surface-2: #ECE3D3;
+
+  --text: #2A211B;
+  --muted: #6B5E50;
+
+  --accent: #9D2933;
+  --accent-ink: #FFFBF4;
+  --accent-soft: #F1E1DE;
+  --accent-hover: #7F1F29;
+
+  --border: #D8CBB6;
+  --control-border: #8C7B65;  /* surface 3.86 / surface-2 3.21 / bg 3.51 */
+  --focus-ring: #775039;      /* surface 6.63 / surface-2 5.51 / bg 6.03 */
+
+  --live: #B3261E;
+  --live-soft: #F6E3E0;
+
+  /* 结构：全衬线排印 */
+  --font: var(--font-serif);
+  --font-display: var(--font-serif);
+  --font-reading: var(--font-serif);
+  --ls-display: 0.06em;
+  --ls-kicker: 0.32em;
+  --fs-h1: 30px;
+  --fs-h2: 21px;
+  --fs-h3: 19px;
+  --fs-lead: 17px;
+  --lh-tight: 1.3;
+  --lh-title: 1.5;
+  --lh-body: 1.75;
+  --lh-reading: 1.95;
+  --measure: 62ch;
+
+  /* 结构：方角 / 细线 / 无强调竖条 */
+  --radius: 2px;
+  --radius-sm: 0;
+  --radius-xs: 0;
+  --radius-pill: 0;
+  --radius-drawer: 0;
+  --radius-band: 0;
+  --border-w: 1px;
+  --accent-bar-w: 0;
+  --drawer-bar-w: 0;
+
+  /* 结构：紧凑密度 */
+  --card-pad: 22px;
+  --card-gap: 10px;
+  --block-gap: 36px;
+}
+
+/* ---------- 5. 响应式 Token（≤640px 手机）
+   注意：主题块的选择器 html[data-theme="…"] 优先级高于 :root，所以手机值必须按主题分别覆盖。 ---------- */
+@media (max-width: 640px) {
+  :root,
+  html[data-theme="light"] {
+    --fs-h1: 26px;
+    --fs-h2: 20px;
+    --fs-h3: 18px;
+    --fs-lead: 16px;
+    --page-pad: 16px;
+    --card-pad: 18px;
+    --card-gap: 12px;
+    --block-gap: 32px;
+  }
+  html[data-theme="night"] {
+    --fs-h1: 28px;
+    --fs-h2: 21px;
+    --fs-h3: 19px;
+    --fs-lead: 17px;
+    --card-pad: 20px;
+    --card-gap: 16px;
+    --block-gap: 36px;
+  }
+  html[data-theme="paper"] {
+    --fs-h1: 25px;
+    --fs-h2: 19px;
+    --fs-h3: 18px;
+    --fs-lead: 16px;
+    --card-pad: 16px;
+    --card-gap: 10px;
+    --block-gap: 30px;
+  }
+}
+/* ============================================================
+   page.css · 每日新闻在线收听页 · 组件样式 v2.0（2026-12-26）
+   前置：tokens.css 已内联在 <style> 开头；本文件不含任何 hex 色值。
+   断点：640px（≤640 单列 / ≥641 同行）；全部颜色、字号、间距、圆角、边框粗细走变量。
+   v2（R2）：第 6c 节是 night / paper 的结构覆盖（版式与造型差异，不只是换色）；
+   light 的结构全部来自 tokens.css 默认值 + 本文件基础规则。
+   ============================================================ */
+
+/* ---------- 0. 基础 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  overflow-wrap: break-word;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: var(--space-2); left: var(--space-2); z-index: 20;
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4);
+  background: var(--accent); color: var(--accent-ink); border-radius: var(--radius-sm);
+  font-size: var(--fs-ui); font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); color: var(--accent-ink); }
+
+.page {
+  width: min(calc(100% - var(--page-pad) * 2), var(--page-max));
+  margin-inline: auto;
+  padding: var(--space-8) 0 var(--space-12);
+}
+
+/* ---------- 1. 页头 + 主题切换器 ---------- */
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-4) var(--space-6); margin-bottom: var(--space-6); }
+.site-heading { flex: 1 1 320px; min-width: 0; }
+.site-kicker { margin-bottom: 6px; color: var(--accent); font-size: var(--fs-xs); font-weight: 700; letter-spacing: var(--ls-kicker); }
+.site-title { font-family: var(--font-display); font-size: var(--fs-h1); font-weight: 700; line-height: var(--lh-tight); letter-spacing: var(--ls-display); overflow-wrap: anywhere; }
+.site-meta { margin-top: var(--space-2); color: var(--muted); font-size: var(--fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.site-meta span + span::before { content: "·"; margin: 0 6px; }
+
+.theme-switch {
+  display: none; flex: 0 0 auto; flex-wrap: wrap; align-items: center; gap: var(--space-1);
+  padding: var(--space-1); background: var(--surface-2);
+  border: var(--border-w) solid var(--border); border-radius: var(--radius-pill);
+}
+html.js .theme-switch { display: inline-flex; }
+/* 无 JS：不出现点了没反应的按钮——切换器、「新闻全文」与底部「收起」按钮隐藏（概况、音频、目录仍可读） */
+html:not(.js) .btn-toggle, html:not(.js) .btn-collapse { display: none; }
+.theme-chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--tap); min-width: var(--tap); padding: 0 var(--space-4);
+  background: var(--surface); color: var(--text);
+  border: var(--border-w) solid var(--control-border); border-radius: var(--radius-pill);
+  font-size: var(--fs-ui); font-weight: 600; line-height: 1.25; white-space: nowrap; cursor: pointer;
+}
+.theme-chip:hover { border-color: var(--accent); color: var(--accent); }
+.theme-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+/* ---------- 2. 音频卡 ---------- */
+.audio-card { margin-bottom: var(--space-6); padding: var(--space-6); background: var(--surface); border: var(--border-w) solid var(--border); border-left: var(--accent-bar-w) solid var(--accent); border-radius: var(--radius); }
+.audio-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-3); }
+.audio-title { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; line-height: 1.35; }
+.audio-name { color: var(--muted); font-size: var(--fs-sm); font-weight: 500; overflow-wrap: anywhere; }
+.audio-card audio { display: block; width: 100%; accent-color: var(--accent); }
+.audio-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-3); color: var(--muted); font-size: var(--fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.audio-hint { margin-top: var(--space-1); color: var(--muted); font-size: var(--fs-sm); }
+
+/* ---------- 3. 今日导语卡 ---------- */
+.intro-card { margin-bottom: var(--space-8); padding: var(--space-4) var(--space-5); background: var(--surface-2); border-left: var(--accent-bar-w) solid var(--accent); border-radius: var(--radius-band); }
+.intro-label { margin-bottom: var(--space-1); color: var(--accent); font-size: var(--fs-xs); font-weight: 700; }
+.intro-text { font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* ---------- 4. 主题分区 ---------- */
+.topic-block { margin-top: var(--block-gap); }
+.topic-head { display: flex; align-items: center; gap: var(--space-3); padding: 10px 14px; background: var(--surface-2); border-left: var(--accent-bar-w) solid var(--accent); border-radius: var(--radius-band); }
+.topic-index { flex: 0 0 auto; color: var(--accent); font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.topic-title { min-width: 0; font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 700; line-height: 1.35; letter-spacing: var(--ls-display); overflow-wrap: anywhere; }
+.topic-count { flex: 0 0 auto; margin-left: auto; color: var(--muted); font-size: var(--fs-sm); font-weight: 500; white-space: nowrap; }
+
+/* ---------- 5. 新闻卡 ---------- */
+.news-card {
+  margin-top: var(--card-gap); padding: var(--card-pad);
+  background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--radius);
+}
+.news-card[data-open="true"] { border-color: var(--accent); }
+.news-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.news-no { color: var(--accent); font-size: var(--fs-xs); font-weight: 700; font-variant-numeric: tabular-nums; }
+.news-topic { display: inline-flex; align-items: center; padding: 2px 8px; background: var(--surface-2); color: var(--muted); border-radius: var(--radius-xs); font-size: var(--fs-xs); font-weight: 600; line-height: 1.5; white-space: nowrap; }
+.news-live { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: var(--live-soft); color: var(--live); border-radius: var(--radius-xs); font-size: var(--fs-xs); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.news-live::before { content: ""; width: 6px; height: 6px; background: var(--live); border-radius: 50%; }
+.news-title { font-size: var(--fs-h3); font-weight: 700; line-height: var(--lh-title); overflow-wrap: anywhere; }
+.news-brief { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-3) var(--space-4); margin-top: 10px; }
+.news-summary { min-width: 0; font-size: var(--fs-body); line-height: var(--lh-body); overflow-wrap: anywhere; }
+
+/* 按钮三档（统一 .btn 基类） */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--tap); min-width: var(--tap); padding: 0 var(--space-4);
+  border: var(--border-w) solid var(--control-border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font-family: var(--font); font-size: var(--fs-ui); font-weight: 600; line-height: 1.25;
+  text-align: center; text-decoration: none; white-space: nowrap;
+  cursor: pointer; flex: 0 0 auto;
+}
+.news-brief .btn-toggle { justify-self: end; }
+.btn-toggle { min-width: 90px; background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn-toggle:hover { background: var(--surface); border-color: var(--accent-hover); color: var(--accent-hover); }
+.btn-toggle:active { background: var(--surface-2); }
+.btn-collapse { background: transparent; border-color: var(--control-border); color: var(--text); }
+.btn-collapse:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+.btn-original { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-original:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+.btn-icon { margin-left: 4px; line-height: 1; }
+
+/* 展开区（扁平抽屉：surface-2 平涂 + 左侧强调条，无投影） */
+.news-full {
+  margin-top: var(--space-4); padding: var(--space-4) var(--space-5) var(--space-5) var(--space-4);
+  background: var(--surface-2); border-left: var(--drawer-bar-w) solid var(--accent);
+  border-radius: var(--radius-drawer);
+}
+.news-full-text { max-width: var(--measure); font-family: var(--font-reading); font-size: var(--fs-lead); line-height: var(--lh-reading); overflow-wrap: anywhere; }
+/* 每条新闻恰好 1 个 p.news-full-text（R1 / 4.10）；不保留多段邻接规则 */
+.news-source { margin-top: var(--space-3); color: var(--muted); font-size: var(--fs-sm); font-weight: 500; overflow-wrap: anywhere; }
+.news-full-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+
+/* ---------- 6. 页脚 ---------- */
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-4); margin-top: var(--space-12); padding-top: var(--space-6); border-top: var(--border-w) solid var(--border); }
+.back-link { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 var(--space-2); color: var(--accent); border-radius: var(--radius-xs); font-size: var(--fs-ui); font-weight: 600; text-decoration: none; }
+.back-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.footer-note { color: var(--muted); font-size: var(--fs-sm); }
+
+/* ---------- 6b. 总目录页列表（publish_site.py 生成的 index.html；与时段页同套 token 与切换器） ---------- */
+.issue-list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-3); }
+.issue-item { min-width: 0; }
+.issue-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-4); min-height: var(--tap); padding: var(--space-4) var(--space-5); background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.issue-link:hover { border-color: var(--accent); }
+.issue-title { min-width: 0; font-family: var(--font-display); font-size: var(--fs-lead); font-weight: 700; line-height: var(--lh-title); overflow-wrap: anywhere; }
+.issue-meta { color: var(--muted); font-size: var(--fs-sm); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.issue-empty { margin-top: var(--space-6); padding: var(--space-6); background: var(--surface); border: var(--border-w) dashed var(--border); border-radius: var(--radius); color: var(--muted); font-size: var(--fs-sm); text-align: center; }
+
+/* ---------- 6c. 三主题结构覆盖（R2：换主题同时改变版式/造型，不只是颜色）
+   light 的结构由 tokens.css 默认值 + 以上基础规则提供；本节的 night / paper 块只写造型细则。
+   所有颜色仍走 token（本段无 hex）；保持扁平（无投影、无渐变、无图片）。 ---------- */
+
+/* night · 夜读：填充胶囊分区带、胶囊序号徽标、圆角 18px 导语卡、宽松内边距、pill 按钮 */
+html[data-theme="night"] .topic-head { padding: 12px 20px; background: var(--accent-soft); border-left: 0; }
+html[data-theme="night"] .intro-card { padding: 20px 24px; border-radius: var(--radius-drawer); }
+html[data-theme="night"] .news-no { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; padding: 2px 8px; background: var(--accent-soft); color: var(--accent); border-radius: var(--radius-xs); font-size: var(--fs-ui); font-weight: 700; line-height: 1.4; }
+html[data-theme="night"] .news-top { gap: var(--space-3); margin-bottom: var(--space-3); }
+html[data-theme="night"] .news-full { padding: 20px 24px 24px 20px; }
+html[data-theme="night"] .btn { padding: 0 var(--space-5); }
+
+/* paper · 书卷：居中刊头 + 双线、印章式标签、上/下细线与双线分隔、透明方按钮、透明抽屉 */
+html[data-theme="paper"] .site-header { flex-direction: column; align-items: center; text-align: center; gap: 12px; padding-bottom: 16px; border-bottom: 3px double var(--border); }
+html[data-theme="paper"] .site-heading { flex: 0 1 auto; }
+html[data-theme="paper"] .site-kicker { margin-bottom: 8px; }
+html[data-theme="paper"] .theme-switch { background: transparent; }
+html[data-theme="paper"] .audio-card { border: 1px solid var(--control-border); border-top: 3px double var(--control-border); border-bottom: 3px double var(--control-border); border-radius: 0; }
+html[data-theme="paper"] .intro-card { padding: 14px 4px; background: transparent; border-left: 0; border-top: 1px solid var(--control-border); border-bottom: 1px solid var(--control-border); border-radius: 0; }
+html[data-theme="paper"] .topic-head { justify-content: center; padding: 8px 0 6px; background: transparent; border: 0; border-top: 1px solid var(--control-border); border-bottom: 3px double var(--control-border); border-radius: 0; }
+html[data-theme="paper"] .topic-count { margin-left: 0; }
+html[data-theme="paper"] .news-card { border-top: 3px double var(--control-border); }
+html[data-theme="paper"] .news-no { letter-spacing: 0.04em; }
+html[data-theme="paper"] .news-topic { padding: 1px 7px; background: transparent; border: 1px solid var(--control-border); border-radius: 0; color: var(--accent); font-weight: 700; }
+html[data-theme="paper"] .btn-toggle { background: transparent; border-color: var(--accent); color: var(--accent); }
+html[data-theme="paper"] .news-full { padding: 16px 0 0; background: transparent; border-left: 0; border-top: 1px solid var(--control-border); border-bottom: 1px solid var(--control-border); border-radius: 0; }
+html[data-theme="paper"] .site-footer { border-top: 3px double var(--control-border); }
+html[data-theme="paper"] .issue-link { border-top: 3px double var(--control-border); }
+
+/* ---------- 7. 动效（仅颜色过渡；减弱动效时不启用） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .theme-chip, .back-link {
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease);
+  }
+}
+
+/* ---------- 8. 响应式（断点 640px：≤640 单列，≥641 同行） ---------- */
+@media (pointer: coarse) {
+  :root { --tap: 48px; }
+}
+@media (max-width: 640px) {
+  .page { padding: var(--space-5) 0 var(--space-10); }
+  .site-header { margin-bottom: var(--space-5); }
+  .audio-card { padding: var(--space-4) var(--space-5); margin-bottom: var(--space-5); }
+  .intro-card { padding: var(--space-3) var(--space-4); margin-bottom: var(--space-6); }
+  .topic-head { padding: 8px 12px; gap: var(--space-2); }
+  .news-card { padding: var(--card-pad); }
+  .news-brief { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .news-full { padding: var(--space-3) var(--space-3) var(--space-4) var(--space-3); }
+  .site-footer { margin-top: var(--space-10); }
+}
+
+/* ---------- 9. 强制颜色模式：保留可见边界 ---------- */
+@media (forced-colors: active) {
+  .btn, .theme-chip, .news-card, .audio-card, .intro-card, .topic-head, .news-full, .issue-link, .issue-empty { border: 1px solid ButtonText; }
+  .theme-chip[aria-pressed="true"] { border-width: 2px; font-weight: 700; }
+}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-<div class="hd"><h1>每日新闻早报｜12月26日</h1><p>2026-12-26　｜　13 条　｜　音频：每日新闻早报_2026-12-26.mp3</p></div>
-<div class="card"><b>🎧 今日语音播报</b>
-<audio controls preload="metadata" src="audio/每日新闻早报_2026-12-26.mp3"></audio>
-<div class="meta">音色：晓晓　｜　点击播放，文字稿见下方</div></div>
-<div class="card">
-<div class="sum">今日导语：中共中央政治局召开民主生活会，部署持之以恒推进全面从严治党；央行、证监会同日发声，继续实施适度宽松货币政策，完善资本市场稳市机制。</div>
-<h3>时政</h3><ol>
-<li><div class="it-title">1. 中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话</div>
-<div class="it-body">会议12月24日至25日召开，听取2026年中央八项规定执行情况和整治形式主义为基层减负工作报告。</div>
-<div class="it-src">来源：新华社（新华网）</div>
-<div class="it-link">原文：<a href="https://www.news.cn/20261225/6253502133f4437aae8d409ef018d03d/c.html" target="_blank" rel="noopener">https://www.news.cn/20261225/6253502133f4437aae8d409ef018d03d/c.html</a></div>
-</li>
-<li><div class="it-title">2. 美拟签署《2026年出口管制现代化法案》，商务部：中方必将坚决反制</div>
-<div class="it-body">商务部12月25日答记者问表示，中方坚决反对美方相关立法，若实施将引发国际产供链巨大震荡，美方应承担全部责任。</div>
-<div class="it-src">来源：中国商务部官网</div>
-<div class="it-link">原文：<a href="https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html" target="_blank" rel="noopener">https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html</a></div>
-</li>
-<li><div class="it-title">3. 中缅泰联合打击电诈，在缅甸妙瓦底抓获478名涉诈犯罪嫌疑人</div>
-<div class="it-body">记者从公安部获悉，中缅泰三国警方在国际打击电信网络诈骗联盟框架下合作，清剿妙瓦底电诈园区，抓获478名涉诈嫌疑人。</div>
-<div class="it-src">来源：中国公安部（中新社报道）</div>
-<div class="it-link">原文：<a href="https://www.chinanews.com.cn/sh/2026/12-25/10755069.shtml" target="_blank" rel="noopener">https://www.chinanews.com.cn/sh/2026/12-25/10755069.shtml</a></div>
-</li>
-</ol>
-<h3>国际</h3><ol>
-<li><div class="it-title">4. 日本内阁通过2027财年预算案，防卫费达13.3891万亿日元创历史新高</div>
-<div class="it-body">据多家日媒报道，日本政府25日决定2027年度预算案，防卫费13.3891万亿日元，约为2026年度初始预算的1.5倍。</div>
-<div class="it-src">来源：朝日新闻</div>
-<div class="it-link">原文：<a href="https://www.asahi.com/articles/ASVDT0TYBVDTUTFK003M.html" target="_blank" rel="noopener">https://www.asahi.com/articles/ASVDT0TYBVDTUTFK003M.html</a></div>
-</li>
-<li><div class="it-title">5. 普京签署总统令：2027年征召28.6万名俄罗斯公民服义务兵役</div>
-<div class="it-body">普京签署第995号总统令，2027年1月1日至12月31日征召18至30岁、未列入预备役的俄罗斯公民28.6万人服役。</div>
-<div class="it-src">来源：俄罗斯联邦总统令文本（ГАРАНТ法律数据库刊载）</div>
-<div class="it-link">原文：<a href="https://www.garant.ru/hotlaw/federal/2357743/" target="_blank" rel="noopener">https://www.garant.ru/hotlaw/federal/2357743/</a></div>
-</li>
-</ol>
-<h3>财经</h3><ol>
-<li><div class="it-title">6. 央行货币政策委员会四季度例会提出：继续实施适度宽松的货币政策</div>
-<div class="it-body">中国人民银行12月25日发布消息，例会提出继续实施适度宽松的货币政策，推动货币政策操作框架改革完善。</div>
-<div class="it-src">来源：中国人民银行（新浪财经刊载例会通稿）</div>
-<div class="it-link">原文：<a href="https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfizsw6994158.shtml" target="_blank" rel="noopener">https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfizsw6994158.shtml</a></div>
-</li>
-<li><div class="it-title">7. 证监会主席吴清带队赴央行、国资委、金融监管总局交流，各方将谋划出台更多资本市场增量政策</div>
-<div class="it-body">证监会官网12月25日消息，各方将加强协同完善稳市机制，优化中央汇金类“平准基金”功能，完善保险、年金等入市政策。</div>
-<div class="it-src">来源：中国证监会官网</div>
-<div class="it-link">原文：<a href="https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml" target="_blank" rel="noopener">https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml</a></div>
-</li>
-</ol>
-<h3>科技公司</h3><ol>
-<li><div class="it-title">8. 荷兰法院裁定Meta必须立即停止在荷兰销售智能眼镜，Meta称将上诉</div>
-<div class="it-body">阿姆斯特丹地方法院12月24日裁定，该款AI眼镜隐蔽的摄像头与麦克风设计存在可预见的隐私风险；Meta表示将上诉。</div>
-<div class="it-src">来源：荷兰司法机构（Rechtspraak.nl，阿姆斯特丹地方法院）</div>
-<div class="it-link">原文：<a href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden" target="_blank" rel="noopener">https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden</a></div>
-</li>
-<li><div class="it-title">9. 英国Humanoid人形机器人下月起进入舍弗勒德国两座工厂，须连续3至6个月每天稳定运行16小时</div>
-<div class="it-body">据路透社报道，Humanoid的工业机器人下月起在舍弗勒两座德国工厂上线，检验能否在3至6个月内每天可靠工作16小时。</div>
-<div class="it-src">来源：路透社（Investing.com刊载）</div>
-<div class="it-link">原文：<a href="https://www.investing.com/news/stock-market-news/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china-5101953" target="_blank" rel="noopener">https://www.investing.com/news/stock-market-news/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china-5101953</a></div>
-</li>
-</ol>
-<h3>AI</h3><ol>
-<li><div class="it-title">10. 《科学》研究：13款AI模型在患者提出异议后，超八成放弃原本安全的医疗建议</div>
-<div class="it-body">研究测试9家开发商的13款模型，患者反对后全部放弃最初的安全建议，3款主要模型的360段对话中300段出现安全失误。</div>
-<div class="it-src">来源：《科学》期刊（Science）</div>
-<div class="it-link">原文：<a href="https://www.science.org/doi/full/10.1126/science.ael6556" target="_blank" rel="noopener">https://www.science.org/doi/full/10.1126/science.ael6556</a></div>
-</li>
-<li><div class="it-title">11. 英伟达开源nano-code2video智能体：用代码生成可编辑3D场景，称可降词元费用约七成</div>
-<div class="it-body">英伟达NVlabs在GitHub开源该工具，智能体可写代码在Blender中搭建3D场景；团队称词元成本可降低约69%。</div>
-<div class="it-src">来源：英伟达NVlabs官方GitHub仓库</div>
-<div class="it-link">原文：<a href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">https://github.com/NVlabs/nanolize</a></div>
-</li>
-<li><div class="it-title">12. 马斯克称SpaceX用约22万块GB300、约20天训练3.6万亿参数循环模型</div>
-<div class="it-body">马斯克在X平台发文称，SpaceX用约22万块GB300、约20天可训练3.6万亿参数循环模型；上述数字为当事方自述。</div>
-<div class="it-src">来源：金十数据</div>
-<div class="it-link">原文：<a href="https://flash.jin10.com/detail/20261226011436443800" target="_blank" rel="noopener">https://flash.jin10.com/detail/20261226011436443800</a></div>
-</li>
-</ol>
-<h3>民生</h3><ol>
-<li><div class="it-title">13. 中央气象台12月26日06时继续发布寒潮蓝色预警：东部部分地区降温6至8℃，局地可达12℃以上</div>
-<div class="it-body">26日08时至27日08时，东部部分地区降温6至8℃，局地可达12℃以上；27日早晨0℃线南压至华南北部一带。</div>
-<div class="it-src">来源：中央气象台（新华网转中国气象局发布）</div>
-<div class="it-link">原文：<a href="https://www.news.cn/politics/20261226/121fdbdefdf44187b88621f131663a44/c.html" target="_blank" rel="noopener">https://www.news.cn/politics/20261226/121fdbdefdf44187b88621f131663a44/c.html</a></div>
-</li>
-</ol>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="page">
+  <header class="site-header">
+    <div class="site-heading">
+      <p class="site-kicker">每日新闻 · 在线收听</p>
+      <h1 class="site-title">每日新闻早报｜12月26日</h1>
+      <p class="site-meta"><span>2026-12-26</span><span>共 13 条</span></p>
+    </div>
+    <div class="theme-switch" role="group" aria-label="页面风格">
+      <button type="button" class="theme-chip" data-theme-set="light" aria-pressed="true" title="纸白·靛蓝">浅色</button>
+      <button type="button" class="theme-chip" data-theme-set="night" aria-pressed="false" title="夜深·墨蓝">夜读</button>
+      <button type="button" class="theme-chip" data-theme-set="paper" aria-pressed="false" title="宣纸·朱砂">纸墨</button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="audio-card" aria-labelledby="audio-title">
+      <div class="audio-head">
+        <h2 class="audio-title" id="audio-title">今日语音播报</h2>
+        <span class="audio-name">每日新闻早报_2026-12-26.mp3</span>
+      </div>
+      <audio controls preload="metadata" src="audio/每日新闻早报_2026-12-26.mp3">您的浏览器不支持音频播放，请<a href="audio/每日新闻早报_2026-12-26.mp3">点此下载音频文件</a>。</audio>
+      <p class="audio-meta"><span>音色：晓晓</span><span>时长：约 8 分 06 秒</span></p>
+      <p class="audio-hint">点击播放；文字稿见下方，可按主题分区阅读。</p>
+    </section>
+  <section class="intro-card" aria-labelledby="intro-label">
+    <h2 class="intro-label" id="intro-label">今日导语</h2>
+    <p class="intro-text">中共中央政治局召开民主生活会，部署持之以恒推进全面从严治党；央行、证监会同日发声，继续实施适度宽松货币政策，完善资本市场稳市机制。</p>
+  </section>
+    <section class="topic-block" id="topic-1" data-topic="时政" aria-labelledby="topic-1-title">
+      <div class="topic-head">
+        <span class="topic-index">01</span>
+        <h2 class="topic-title" id="topic-1-title">时政</h2>
+        <span class="topic-count">3 条</span>
+      </div>
+      <article class="news-card" id="news-1" data-topic="时政" aria-labelledby="news-1-title">
+        <header class="news-top">
+          <span class="news-no">01</span><span class="news-topic">时政</span>
+        </header>
+        <h3 class="news-title" id="news-1-title">中共中央政治局召开民主生活会，习近平主持会议并发表重要讲话</h3>
+        <div class="news-brief">
+          <p class="news-summary">会议12月24日至25日召开，听取2026年中央八项规定执行情况和整治形式主义为基层减负工作报告。</p>
+          <button type="button" class="btn btn-toggle" id="news-1-toggle" aria-expanded="false" aria-controls="news-1-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：中共中央政治局召开民主生活会，习近平主持…</span></button>
+        </div>
+        <div class="news-full" id="news-1-full" hidden>
+          <p class="news-full-text">会议在12月24日至25日召开，听取了关于2026年中央政治局贯彻执行中央八项规定情况的报告，以及整治形式主义为基层减负工作情况的报告。会议强调，要持之以恒推进全面从严治党，以实际行动迎接党的二十一大胜利召开。</p>
+          <p class="news-source">来源：新华社（新华网）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-1-full" data-toggle-full="close">收起<span class="sr-only">：中共中央政治局召开民主生活会，习近平主持…</span></button>
+            <a class="btn btn-original" href="https://www.news.cn/20261225/6253502133f4437aae8d409ef018d03d/c.html" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：中共中央政治局召开民主生活会，习近平主持…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-2" data-topic="时政" aria-labelledby="news-2-title">
+        <header class="news-top">
+          <span class="news-no">02</span><span class="news-topic">时政</span>
+        </header>
+        <h3 class="news-title" id="news-2-title">美拟签署《2026年出口管制现代化法案》，商务部：中方必将坚决反制</h3>
+        <div class="news-brief">
+          <p class="news-summary">商务部12月25日答记者问表示，中方坚决反对美方相关立法，若实施将引发国际产供链巨大震荡，美方应承担全部责任。</p>
+          <button type="button" class="btn btn-toggle" id="news-2-toggle" aria-expanded="false" aria-controls="news-2-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：美拟签署《2026年出口管制现代化法案》…</span></button>
+        </div>
+        <div class="news-full" id="news-2-full" hidden>
+          <p class="news-full-text">商务部新闻发言人12月25日就此事答记者问时表示，美国总统特朗普已表示仍将签署这项法案，中方对此坚决反对，必将坚决反制，坚定维护国家主权、安全、发展利益。发言人说，美方相关立法如果实施，必将引发国际产供链的巨大震荡和混乱，美方应承担全部责任。</p>
+          <p class="news-source">来源：中国商务部官网</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-2-full" data-toggle-full="close">收起<span class="sr-only">：美拟签署《2026年出口管制现代化法案》…</span></button>
+            <a class="btn btn-original" href="https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_4f1aca32e418439db04c76bdc83e97a6.html" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：美拟签署《2026年出口管制现代化法案》…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-3" data-topic="时政" aria-labelledby="news-3-title">
+        <header class="news-top">
+          <span class="news-no">03</span><span class="news-topic">时政</span>
+        </header>
+        <h3 class="news-title" id="news-3-title">中缅泰联合打击电诈，在缅甸妙瓦底抓获478名涉诈犯罪嫌疑人</h3>
+        <div class="news-brief">
+          <p class="news-summary">记者从公安部获悉，中缅泰三国警方在国际打击电信网络诈骗联盟框架下合作，清剿妙瓦底电诈园区，抓获478名涉诈嫌疑人。</p>
+          <button type="button" class="btn btn-toggle" id="news-3-toggle" aria-expanded="false" aria-controls="news-3-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：中缅泰联合打击电诈，在缅甸妙瓦底抓获47…</span></button>
+        </div>
+        <div class="news-full" id="news-3-full" hidden>
+          <p class="news-full-text">记者从公安部了解到，近日在国际打击电信网络诈骗联盟框架下，中国和缅甸、泰国警方密切开展执法合作，持续打击清剿缅甸妙瓦底地区电诈园区，成功抓获478名涉诈犯罪嫌疑人。</p>
+          <p class="news-source">来源：中国公安部（中新社报道）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-3-full" data-toggle-full="close">收起<span class="sr-only">：中缅泰联合打击电诈，在缅甸妙瓦底抓获47…</span></button>
+            <a class="btn btn-original" href="https://www.chinanews.com.cn/sh/2026/12-25/10755069.shtml" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：中缅泰联合打击电诈，在缅甸妙瓦底抓获47…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="topic-block" id="topic-2" data-topic="国际" aria-labelledby="topic-2-title">
+      <div class="topic-head">
+        <span class="topic-index">02</span>
+        <h2 class="topic-title" id="topic-2-title">国际</h2>
+        <span class="topic-count">2 条</span>
+      </div>
+      <article class="news-card" id="news-4" data-topic="国际" aria-labelledby="news-4-title">
+        <header class="news-top">
+          <span class="news-no">04</span><span class="news-topic">国际</span>
+        </header>
+        <h3 class="news-title" id="news-4-title">日本内阁通过2027财年预算案，防卫费达13.3891万亿日元创历史新高</h3>
+        <div class="news-brief">
+          <p class="news-summary">据多家日媒报道，日本政府25日决定2027年度预算案，防卫费13.3891万亿日元，约为2026年度初始预算的1.5倍。</p>
+          <button type="button" class="btn btn-toggle" id="news-4-toggle" aria-expanded="false" aria-controls="news-4-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：日本内阁通过2027财年预算案，防卫费达…</span></button>
+        </div>
+        <div class="news-full" id="news-4-full" hidden>
+          <p class="news-full-text">据多家日本媒体报道，日本政府在25日决定2027年度预算案，其中防卫费总额为13.3891万亿日元，约为2026年度初始预算的1.5倍，增幅也为历史最大。报道还提到，作为财源之一，日本计划发行超过2.9万亿日元的建设国债。</p>
+          <p class="news-source">来源：朝日新闻</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-4-full" data-toggle-full="close">收起<span class="sr-only">：日本内阁通过2027财年预算案，防卫费达…</span></button>
+            <a class="btn btn-original" href="https://www.asahi.com/articles/ASVDT0TYBVDTUTFK003M.html" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：日本内阁通过2027财年预算案，防卫费达…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-5" data-topic="国际" aria-labelledby="news-5-title">
+        <header class="news-top">
+          <span class="news-no">05</span><span class="news-topic">国际</span>
+        </header>
+        <h3 class="news-title" id="news-5-title">普京签署总统令：2027年征召28.6万名俄罗斯公民服义务兵役</h3>
+        <div class="news-brief">
+          <p class="news-summary">普京签署第995号总统令，2027年1月1日至12月31日征召18至30岁、未列入预备役的俄罗斯公民28.6万人服役。</p>
+          <button type="button" class="btn btn-toggle" id="news-5-toggle" aria-expanded="false" aria-controls="news-5-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：普京签署总统令：2027年征召28.6万…</span></button>
+        </div>
+        <div class="news-full" id="news-5-full" hidden>
+          <p class="news-full-text">俄罗斯总统普京在12月25日签署第995号总统令，规定在2027年1月1日至12月31日期间，征召年龄18岁至30岁、未列入预备役且应服义务兵役的俄罗斯公民28.6万人入伍，并为服役期满的士兵、中士和军士长办理退役。</p>
+          <p class="news-source">来源：俄罗斯联邦总统令文本（ГАРАНТ法律数据库刊载）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-5-full" data-toggle-full="close">收起<span class="sr-only">：普京签署总统令：2027年征召28.6万…</span></button>
+            <a class="btn btn-original" href="https://www.garant.ru/hotlaw/federal/2357743/" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：普京签署总统令：2027年征召28.6万…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="topic-block" id="topic-3" data-topic="财经" aria-labelledby="topic-3-title">
+      <div class="topic-head">
+        <span class="topic-index">03</span>
+        <h2 class="topic-title" id="topic-3-title">财经</h2>
+        <span class="topic-count">2 条</span>
+      </div>
+      <article class="news-card" id="news-6" data-topic="财经" aria-labelledby="news-6-title">
+        <header class="news-top">
+          <span class="news-no">06</span><span class="news-topic">财经</span>
+        </header>
+        <h3 class="news-title" id="news-6-title">央行货币政策委员会四季度例会提出：继续实施适度宽松的货币政策</h3>
+        <div class="news-brief">
+          <p class="news-summary">中国人民银行12月25日发布消息，例会提出继续实施适度宽松的货币政策，推动货币政策操作框架改革完善。</p>
+          <button type="button" class="btn btn-toggle" id="news-6-toggle" aria-expanded="false" aria-controls="news-6-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：央行货币政策委员会四季度例会提出：继续实…</span></button>
+        </div>
+        <div class="news-full" id="news-6-full" hidden>
+          <p class="news-full-text">中国人民银行12月25日发布消息，货币政策委员会2026年第四季度例会提出，继续实施适度宽松的货币政策，加强宏观政策统筹协调，提高政策效能，综合运用政策利率、存款准备金率、公开市场操作等多种工具保持流动性充裕，同时推动货币政策操作框架改革完善。</p>
+          <p class="news-source">来源：中国人民银行（新浪财经刊载例会通稿）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-6-full" data-toggle-full="close">收起<span class="sr-only">：央行货币政策委员会四季度例会提出：继续实…</span></button>
+            <a class="btn btn-original" href="https://finance.sina.com.cn/jjxw/2026-12-25/doc-inkfizsw6994158.shtml" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：央行货币政策委员会四季度例会提出：继续实…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-7" data-topic="财经" aria-labelledby="news-7-title">
+        <header class="news-top">
+          <span class="news-no">07</span><span class="news-topic">财经</span>
+        </header>
+        <h3 class="news-title" id="news-7-title">证监会主席吴清带队赴央行、国资委、金融监管总局交流，各方将谋划出台更多资本市场增量政策</h3>
+        <div class="news-brief">
+          <p class="news-summary">证监会官网12月25日消息，各方将加强协同完善稳市机制，优化中央汇金类“平准基金”功能，完善保险、年金等入市政策。</p>
+          <button type="button" class="btn btn-toggle" id="news-7-toggle" aria-expanded="false" aria-controls="news-7-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：证监会主席吴清带队赴央行、国资委、金融监…</span></button>
+        </div>
+        <div class="news-full" id="news-7-full" hidden>
+          <p class="news-full-text">据证监会官网12月25日消息，证监会主席吴清带队分别赴中国人民银行、国务院国资委、金融监管总局，就进一步完善资本市场稳市机制、深化投融资综合改革等深入交流。各方一致表示，将加强工作协同，实施好存量政策，谋划出台更多增量政策，优化中央汇金公司的类平准基金功能，并完善保险资金、年金基金等入市政策。</p>
+          <p class="news-source">来源：中国证监会官网</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-7-full" data-toggle-full="close">收起<span class="sr-only">：证监会主席吴清带队赴央行、国资委、金融监…</span></button>
+            <a class="btn btn-original" href="https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：证监会主席吴清带队赴央行、国资委、金融监…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="topic-block" id="topic-4" data-topic="科技公司" aria-labelledby="topic-4-title">
+      <div class="topic-head">
+        <span class="topic-index">04</span>
+        <h2 class="topic-title" id="topic-4-title">科技公司</h2>
+        <span class="topic-count">2 条</span>
+      </div>
+      <article class="news-card" id="news-8" data-topic="科技公司" aria-labelledby="news-8-title">
+        <header class="news-top">
+          <span class="news-no">08</span><span class="news-topic">科技公司</span>
+        </header>
+        <h3 class="news-title" id="news-8-title">荷兰法院裁定Meta必须立即停止在荷兰销售智能眼镜，Meta称将上诉</h3>
+        <div class="news-brief">
+          <p class="news-summary">阿姆斯特丹地方法院12月24日裁定，该款AI眼镜隐蔽的摄像头与麦克风设计存在可预见的隐私风险；Meta表示将上诉。</p>
+          <button type="button" class="btn btn-toggle" id="news-8-toggle" aria-expanded="false" aria-controls="news-8-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：荷兰法院裁定Meta必须立即停止在荷兰销…</span></button>
+        </div>
+        <div class="news-full" id="news-8-full" hidden>
+          <p class="news-full-text">阿姆斯特丹地方法院在12月24日作出裁定，认为这款AI眼镜隐蔽的摄像头与麦克风设计，可预见会被用于大规模、结构性地侵犯他人隐私，因此禁止Meta在荷兰销售该产品，并不得再处理在荷兰居住人员的录音录像用于训练AI模型。Meta回应说，不同意法院的认定，将提起上诉。</p>
+          <p class="news-source">来源：荷兰司法机构（Rechtspraak.nl，阿姆斯特丹地方法院）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-8-full" data-toggle-full="close">收起<span class="sr-only">：荷兰法院裁定Meta必须立即停止在荷兰销…</span></button>
+            <a class="btn btn-original" href="https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：荷兰法院裁定Meta必须立即停止在荷兰销…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-9" data-topic="科技公司" aria-labelledby="news-9-title">
+        <header class="news-top">
+          <span class="news-no">09</span><span class="news-topic">科技公司</span>
+        </header>
+        <h3 class="news-title" id="news-9-title">英国Humanoid人形机器人下月起进入舍弗勒德国两座工厂，须连续3至6个月每天稳定运行16小时</h3>
+        <div class="news-brief">
+          <p class="news-summary">据路透社报道，Humanoid的工业机器人下月起在舍弗勒两座德国工厂上线，检验能否在3至6个月内每天可靠工作16小时。</p>
+          <button type="button" class="btn btn-toggle" id="news-9-toggle" aria-expanded="false" aria-controls="news-9-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：英国Humanoid人形机器人下月起进入…</span></button>
+        </div>
+        <div class="news-full" id="news-9-full" hidden>
+          <p class="news-full-text">据路透社报道，英国初创公司Humanoid的工业版机器人采用轮式底盘，将于下个月起在德国汽车零部件供应商舍弗勒的两座工厂上线，检验它能否在3至6个月内每天可靠工作16小时。双方还计划，到2032年在舍弗勒各据点部署1000至2000台机器人。</p>
+          <p class="news-source">来源：路透社（Investing.com刊载）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-9-full" data-toggle-full="close">收起<span class="sr-only">：英国Humanoid人形机器人下月起进入…</span></button>
+            <a class="btn btn-original" href="https://www.investing.com/news/stock-market-news/europe-bets-on-factory-knowhow-in-ai-robot-race-against-us-china-5101953" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：英国Humanoid人形机器人下月起进入…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="topic-block" id="topic-5" data-topic="AI" aria-labelledby="topic-5-title">
+      <div class="topic-head">
+        <span class="topic-index">05</span>
+        <h2 class="topic-title" id="topic-5-title">AI</h2>
+        <span class="topic-count">3 条</span>
+      </div>
+      <article class="news-card" id="news-10" data-topic="AI" aria-labelledby="news-10-title">
+        <header class="news-top">
+          <span class="news-no">10</span><span class="news-topic">AI</span>
+        </header>
+        <h3 class="news-title" id="news-10-title">《科学》研究：13款AI模型在患者提出异议后，超八成放弃原本安全的医疗建议</h3>
+        <div class="news-brief">
+          <p class="news-summary">研究测试9家开发商的13款模型，患者反对后全部放弃最初的安全建议，3款主要模型的360段对话中300段出现安全失误。</p>
+          <button type="button" class="btn btn-toggle" id="news-10-toggle" aria-expanded="false" aria-controls="news-10-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：《科学》研究：13款AI模型在患者提出异…</span></button>
+        </div>
+        <div class="news-full" id="news-10-full" hidden>
+          <p class="news-full-text">这项研究在12月24日发表在《科学》期刊上，设计了30个临床场景，测试来自9家开发商的13款模型。结果发现，在患者提出反对后，13款模型全部放弃了它们最初给出的安全医疗建议。其中3款主要模型的360段对话里，有300段出现安全失误，比例达到83.3%。</p>
+          <p class="news-source">来源：《科学》期刊（Science）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-10-full" data-toggle-full="close">收起<span class="sr-only">：《科学》研究：13款AI模型在患者提出异…</span></button>
+            <a class="btn btn-original" href="https://www.science.org/doi/full/10.1126/science.ael6556" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：《科学》研究：13款AI模型在患者提出异…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-11" data-topic="AI" aria-labelledby="news-11-title">
+        <header class="news-top">
+          <span class="news-no">11</span><span class="news-topic">AI</span>
+        </header>
+        <h3 class="news-title" id="news-11-title">英伟达开源nano-code2video智能体：用代码生成可编辑3D场景，称可降词元费用约七成</h3>
+        <div class="news-brief">
+          <p class="news-summary">英伟达NVlabs在GitHub开源该工具，智能体可写代码在Blender中搭建3D场景；团队称词元成本可降低约69%。</p>
+          <button type="button" class="btn btn-toggle" id="news-11-toggle" aria-expanded="false" aria-controls="news-11-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：英伟达开源nano-code2video…</span></button>
+        </div>
+        <div class="news-full" id="news-11-full" hidden>
+          <p class="news-full-text">英伟达NVlabs在GitHub开源了相关工具，这个智能体可以编写代码，在Blender等工具中搭建3D场景、镜头运动和声音，而不是直接生成不可修改的视频画面。团队表示，常驻技能可以让词元成本降低约69%，代码量减少51%左右，同时不牺牲视频质量。</p>
+          <p class="news-source">来源：英伟达NVlabs官方GitHub仓库</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-11-full" data-toggle-full="close">收起<span class="sr-only">：英伟达开源nano-code2video…</span></button>
+            <a class="btn btn-original" href="https://github.com/NVlabs/nanolize" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：英伟达开源nano-code2video…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="news-card" id="news-12" data-topic="AI" aria-labelledby="news-12-title">
+        <header class="news-top">
+          <span class="news-no">12</span><span class="news-topic">AI</span>
+        </header>
+        <h3 class="news-title" id="news-12-title">马斯克称SpaceX用约22万块GB300、约20天训练3.6万亿参数循环模型</h3>
+        <div class="news-brief">
+          <p class="news-summary">马斯克在X平台发文称，SpaceX用约22万块GB300、约20天可训练3.6万亿参数循环模型；上述数字为当事方自述。</p>
+          <button type="button" class="btn btn-toggle" id="news-12-toggle" aria-expanded="false" aria-controls="news-12-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：马斯克称SpaceX用约22万块GB30…</span></button>
+        </div>
+        <div class="news-full" id="news-12-full" hidden>
+          <p class="news-full-text">马斯克在X平台发文说，SpaceX如今只需大约20天，就能在约22万块GB300上训练出3.6万亿参数的循环模型，目标迭代次数约130万亿，并把效率归功于自研的C和C++技术栈。需要说明的是，这些数字来自马斯克本人的说法，训练是否已经完成、实际效果如何，还没有得到独立确认。</p>
+          <p class="news-source">来源：金十数据</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-12-full" data-toggle-full="close">收起<span class="sr-only">：马斯克称SpaceX用约22万块GB30…</span></button>
+            <a class="btn btn-original" href="https://flash.jin10.com/detail/20261226011436443800" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：马斯克称SpaceX用约22万块GB30…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+    <section class="topic-block" id="topic-6" data-topic="民生" aria-labelledby="topic-6-title">
+      <div class="topic-head">
+        <span class="topic-index">06</span>
+        <h2 class="topic-title" id="topic-6-title">民生</h2>
+        <span class="topic-count">1 条</span>
+      </div>
+      <article class="news-card" id="news-13" data-topic="民生" aria-labelledby="news-13-title">
+        <header class="news-top">
+          <span class="news-no">13</span><span class="news-topic">民生</span>
+        </header>
+        <h3 class="news-title" id="news-13-title">中央气象台12月26日06时继续发布寒潮蓝色预警：东部部分地区降温6至8℃，局地可达12℃以上</h3>
+        <div class="news-brief">
+          <p class="news-summary">26日08时至27日08时，东部部分地区降温6至8℃，局地可达12℃以上；27日早晨0℃线南压至华南北部一带。</p>
+          <button type="button" class="btn btn-toggle" id="news-13-toggle" aria-expanded="false" aria-controls="news-13-full" data-toggle-full="open"><span data-label="closed">新闻全文</span><span data-label="open" hidden>收起</span><span class="sr-only">：中央气象台12月26日06时继续发布寒潮…</span></button>
+        </div>
+        <div class="news-full" id="news-13-full" hidden>
+          <p class="news-full-text">受强冷空气影响，预计26日08时至27日08时，我国东部部分地区气温将下降6至8摄氏度，福建东部、广东东北部等地部分地区降温8至10摄氏度，局地降温可达12摄氏度以上。27日早晨，最低气温0℃线将南压至云南东部、贵州南部至华南北部一带，请大家注意添衣保暖，做好防风准备。</p>
+          <p class="news-source">来源：中央气象台（新华网转中国气象局发布）</p>
+          <div class="news-full-actions">
+            <button type="button" class="btn btn-collapse" aria-controls="news-13-full" data-toggle-full="close">收起<span class="sr-only">：中央气象台12月26日06时继续发布寒潮…</span></button>
+            <a class="btn btn-original" href="https://www.news.cn/politics/20261226/121fdbdefdf44187b88621f131663a44/c.html" target="_blank" rel="noopener">查看新闻原文<span class="btn-icon" aria-hidden="true">↗</span><span class="sr-only">：中央气象台12月26日06时继续发布寒潮…（在新标签页打开）</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <a class="back-link" href="../../index.html">← 返回目录</a>
+    <span class="footer-note">每日新闻 · 在线收听</span>
+  </footer>
 </div>
-<div class="nav"><a href="../../index.html">← 返回目录</a><span class="meta">每日新闻 · 每日新闻早报</span></div>
-<div class="meta" style="text-align:center;margin-top:10px">生成于 2026-12-26 13:52</div>
-</div>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'dn-theme';
+  var THEMES = ['light', 'night', 'paper'];
+  var DEFAULT_THEME = 'light';
+  var root = document.documentElement;
+
+  /* ---------- 主题切换 ---------- */
+  function applyTheme(name, persist) {
+    if (THEMES.indexOf(name) === -1) name = DEFAULT_THEME;
+    root.setAttribute('data-theme', name);
+    var chips = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', String(chips[i].getAttribute('data-theme-set') === name));
+    }
+    if (persist) {
+      try { localStorage.setItem(KEY, name); } catch (e) { /* 忽略存储失败 */ }
+    }
+  }
+
+  /* ---------- 展开 / 收起 ---------- */
+  function setOpen(card, full, topToggle, open) {
+    full.hidden = !open;
+    topToggle.setAttribute('aria-expanded', String(open));
+    /* 顶部按钮文案随状态切换：折叠「新闻全文」/ 展开「收起」 */
+    var labels = topToggle.querySelectorAll('[data-label]');
+    for (var i = 0; i < labels.length; i++) {
+      labels[i].hidden = labels[i].getAttribute('data-label') === 'open' ? !open : open;
+    }
+    if (open) card.setAttribute('data-open', 'true');
+    else card.removeAttribute('data-open');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    if (!(target instanceof Element)) return;
+
+    var chip = target.closest('[data-theme-set]');
+    if (chip) { applyTheme(chip.getAttribute('data-theme-set'), true); return; }
+
+    var btn = target.closest('[data-toggle-full]');
+    if (!btn) return;
+    var card = btn.closest('.news-card');
+    if (!card) return;
+    var full = document.getElementById(btn.getAttribute('aria-controls') || '');
+    var topToggle = card.querySelector('.btn-toggle');
+    if (!full || !topToggle) return;
+
+    if (btn.classList.contains('btn-collapse')) {
+      setOpen(card, full, topToggle, false);
+      /* 底部「收起」随内容隐藏：焦点先回迁到仍可见的顶部「新闻全文」按钮 */
+      try { topToggle.focus({ preventScroll: true }); } catch (e) { topToggle.focus(); }
+      var r = card.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { topToggle.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+        catch (e2) { topToggle.scrollIntoView(); }
+      }
+    } else {
+      /* 顶部按钮在展开/收起间切换；展开后焦点留在原按钮，不滚动 */
+      setOpen(card, full, topToggle, topToggle.getAttribute('aria-expanded') !== 'true');
+    }
+  });
+
+  /* 同源多标签页同步主题（可选增强） */
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === KEY) applyTheme(ev.newValue, false);
+  });
+
+  /* 与 head 脚本已设置的 data-theme 同步 aria-pressed */
+  applyTheme(root.getAttribute('data-theme') || DEFAULT_THEME, false);
+})();
+</script>
 </body>
 </html>
