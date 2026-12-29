@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 12 · 毛利测算与活动盈亏｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 12</span></div>
+<h1 id="day12_毛利测算与活动盈亏">毛利测算与活动盈亏</h1>
+<div class="tags"><span class="tag date">Day 12 2027-01-10</span><span class="tag">第2周·数据与经营</span><span class="tag">有效字数 2233</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day12.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day12.mp3</span><span>晓晓</span><span>约 5 分 33 秒</span><span>1951 KB</span><a class="dl" href="audio/Day12.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能说出售价、成本、毛利、毛利率之间的关系</li><li>能用假设成本算出单个产品的毛利和毛利率</li><li>能用假设数字算出第二件半价的保本销量</li><li>能按成本、折扣、赠品、平台费用四项把一次活动算三遍</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 售价、成本、毛利、毛利率，四个词先分清</strong><br>售价是标签上卖多少钱；成本是做一个产品花掉的钱，包括原料和包装；毛利等于售价减成本；毛利率等于毛利除以售价。比如假设一个面包售价 10 元、成本 4 元，毛利就是 6 元，毛利率是 6 除以 10，等于 60%。成本里要不要算人工、水电、房租，各家口径不同，有的只算原料和包装，有的算全成本，需向邹老板或助理确认，你先学会用简单口径算，别把假设数当真实成本。</p>
+<p><strong>2. 单个产品毛利怎么算，一张小表就够</strong><br>拿 3 个在售产品，抄下标签价，再问一个大致成本，或者先用假设成本填上，逐行算：售价、成本、毛利、毛利率。假设吐司售价 12 元、假设成本 5 元，毛利 7 元，毛利率约 58%；假设蛋挞售价 5 元、假设成本 2.5 元，毛利 2.5 元，毛利率 50%。通行判断是：毛利率高的品项适合做推荐位、做组合，毛利率低但人气高的品项适合带客流。真实成本以谁的数为准，需向邹老板/助理确认。</p>
+<p><strong>3. 折扣、满减、第二件半价，先看让了多少利</strong><br>活动不是少收点钱那么简单，要看让出去的利从哪来。通行算法是先算出活动后的实收，再减去成本，得出每单毛利，看毛利是否还为正。第二件半价用假设数演练：面包售价 10 元、成本 4 元，买两件原价能收 20 元、毛利 12 元；第二件半价后实收 15 元，两件成本 8 元，毛利还剩 7 元，平均每件赚 3.5 元。如果成本涨到 6 元，两件成本 12 元，毛利只剩 3 元，卖得越多越不划算。</p>
+<p><strong>4. 保本销量：卖多少件才把活动投入赚回来</strong><br>保本销量就是至少卖多少件才不亏。简单做法是：活动的固定投入，比如赠品、物料、平台报名费，除以每件活动后的毛利，向上取整。假设一个小活动送了 100 元赠品，每件活动后毛利 3.5 元，100 除以 3.5 约等于 29 件，卖到 29 件才把赠品钱赚回来，卖不到就是亏。如果是满减，先把满减额摊到每单上，再算每单毛利。平台佣金比例和活动报名费以合同和后台为准，需向邹老板/助理确认。</p>
+<p><strong>5. 活动前算三遍：成本、折扣、赠品和平台费用</strong><br>做活动最容易拍脑袋，看着热闹、月底一算没赚。通行做法是活动前算三遍：第一遍算成本，确认每个品项的成本是不是最新；第二遍算折后实收和毛利，看会不会卖一件亏一件；第三遍把赠品、耗材、平台费用都加进去，算保本销量。三遍都过了，再报给有权限的人决定做不做。小糖沫沫的活动谁定、要谁批，需向邹老板或助理确认。你先把算法练熟，用假设数字算，别把假设当真实。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>表1：单品毛利小表（售价为标签价，成本为假设数）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>产品</th><th>售价</th><th>假设成本</th><th>毛利</th><th>毛利率</th></tr></thead><tbody><tr><td>吐司</td><td>12 元</td><td>5 元</td><td>____</td><td>____</td></tr><tr><td>蛋挞</td><td>5 元</td><td>2.5 元</td><td>____</td><td>____</td></tr><tr><td>可颂</td><td>8 元</td><td>3.2 元</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>表2：活动盈亏测算表（空白模板，测算时用假设数）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>测算项</th><th>怎么算</th><th>假设数</th><th>我的结果</th></tr></thead><tbody><tr><td>原价实收</td><td>售价乘数量</td><td>____</td><td>____</td></tr><tr><td>活动后实收</td><td>扣折扣、满减后</td><td>____</td><td>____</td></tr><tr><td>成本合计</td><td>单件成本乘数量</td><td>____</td><td>____</td></tr><tr><td>活动后毛利</td><td>实收减成本</td><td>____</td><td>____</td></tr><tr><td>保本销量</td><td>固定投入除以单件毛利</td><td>____</td><td>____</td></tr></tbody></table></div>
+<blockquote><p>活动前算三遍的口诀：一算成本对不对，二算折后有没有毛利，三算赠品和平台费用后卖多少件保本。</p></blockquote></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：用 3 个在售产品的标签价加假设成本做一张毛利小表，再把店里正在做的一个活动按假设数算一次盈亏平衡。</li><li class="task-item">☐ 06:30–07:30：抄下 3 个在售产品的标签价；成本不知道的先用假设数代替并注明「假设」，真实成本口径现场向邹老板/助理确认：____。</li><li class="task-item">☐ 09:30–10:30：把 3 个产品的售价、成本、毛利、毛利率填进《单品毛利小表》，算完自己复算一遍。</li><li class="task-item">☐ 11:30–13:30：选店里正在做的一个活动，按假设数填《活动盈亏测算表》，算出活动后毛利和保本销量。</li><li class="task-item">☐ 13:30–13:50：把测算结果和「哪些数是假设、哪些数还要问」写进交接本「待办」栏，14:00 当面交接时说明一遍。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>把折扣金额当利润：100 元的东西卖 80 元，以为赚了 80，其实没扣成本，正确做法是先减成本再看毛利。</li><li>只算售价不算赠品和平台佣金：活动结束才发现白忙，正确做法是把赠品、耗材、平台费用都算进去。</li><li>拍脑袋做活动：看别人做就跟着做，做完不知道亏没亏，正确做法是活动前把成本、折扣、保本销量算三遍。</li><li>把假设数字当真实成本：拿假设数去下结论、报方案，容易误导自己，正确做法是每个数标明来源，假设的注明假设。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>假设面包售价 10 元、成本 4 元，毛利和毛利率各是多少？</li></ol>
+<p>答：毛利是 6 元，毛利率是 6 除以 10，等于 60%。</p>
+<ol><li>售价 10 元、成本 4 元的面包做第二件半价，两件的毛利还剩多少？</li></ol>
+<p>答：实收 15 元，两件成本 8 元，毛利还剩 7 元，平均每件 3.5 元。</p>
+<ol><li>活动固定投入 100 元、每件活动后毛利 3.5 元，保本销量大约多少件？</li></ol>
+<p>答：100 除以 3.5 约等于 29 件，至少卖到 29 件才把赠品钱赚回来。</p>
+<ol><li>判断：活动只要卖得多就一定能赚钱。</li></ol>
+<p>答：错。折后毛利为负，或者卖不到保本销量，卖得越多亏得越多。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>记录项</th><th>我的填写</th></tr></thead><tbody><tr><td>3 个产品的毛利率高低排序</td><td>____</td></tr><tr><td>测算的活动及活动后毛利</td><td>____</td></tr><tr><td>保本销量结果</td><td>____</td></tr><tr><td>哪些数还要核实、真实数向谁要</td><td>____</td></tr><tr><td>需向邹老板/助理确认的问题</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day12_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day12_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day12_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 Day13_陈列动线与视觉营销。会算账还要会摆货，明天讲顾客进门的动线、黄金陈列位，以及陈列怎么和拍照互相配合。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

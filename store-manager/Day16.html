@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 16 · 线上内容与团购运营｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 16</span></div>
+<h1 id="day16_线上内容与团购运营">线上内容与团购运营</h1>
+<div class="tags"><span class="tag date">Day 16 2027-01-14</span><span class="tag">第3周·营销客诉与接手巩固</span><span class="tag">有效字数 2324</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day16.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day16.mp3</span><span>晓晓</span><span>约 5 分 23 秒</span><span>1891 KB</span><a class="dl" href="audio/Day16.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能盘点出小糖沫沫实际开通了哪些线上平台</li><li>能说出商品头图和卖点文案的 3 条写法</li><li>能按「道歉、核实、处理、跟进」写一条差评回复</li><li>能说出线上活动前后要同步库存的两个地方</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 先盘清门店开了哪些线上平台</strong><br>讲线上运营，第一步不是发内容，而是弄清小糖沫沫到底开了哪些平台。外卖平台方面，SOP 写明晚班 22:00 后要同步美团和饿了么的库存，说明这两家在跑；除此之外还有没有团购、短视频、点评、小程序，SOP 没有写，需向邹老板或助理确认。盘的时候每个平台记四项：有没有开通、谁有账号权限、现在在做什么活动、库存谁来改。没权限的只看不动，要改就找有权限的人。</p>
+<p><strong>2. 头图和卖点文案：拍实物、说人话</strong><br>线上顾客先看图片再决定点不点。趁每天 11 次拍照的机会，早班在 07:30、09:30、11:30、13:30 理柜时顺手补拍近景：正面拍清整只面包，再拍一张切开看内馅的照片，光线用柜灯或窗边自然光，背景干净。文案只写三样：用什么料、什么口感、适合什么时候吃。比如「早上 7 点出炉的吐司，奶香足，切片夹蛋就是一份早餐」。图片必须是实物，不修图加料。</p>
+<p><strong>3. 套餐和凑单：门店做得出来才上</strong><br>套餐是把两三个品项打包成一个价格，凑单是让顾客再加几块钱就多一件。设计前先过三关：出品来不来得及、忙时人手够不够、组合里有没有和现有活动冲突的品项。比如一杯热饮加一个甜面包假设定价 15 元，要看早高峰收银和后场能不能在几分钟内配齐。线上图和实物要一致，图上几件，到手就是几件。平台抽佣、活动报名和折扣底线，SOP 没写，需向邹老板或助理确认。</p>
+<p><strong>4. 评价和差评：先解决事，再回复话</strong><br>好评简单致谢即可。遇到差评，通行做法是先核实：是出品问题、包装问题还是误会；能线下联系的尽快解决，不能联系的在评论区按四步回复，先为体验道歉，再说明已核实的事实，然后讲清已采取的处理，最后留下跟进方式。不争辩、不猜测、不把顾客信息晒出来。差评和处理的经过当天写进交接本「客诉」栏，让下一班知道这件事进展到哪一步。</p>
+<p><strong>5. 上活动要配库存同步，改后台要先有权限</strong><br>线上活动一上线，单量会变，库存必须跟着变。早班职责里本来就有一条「调整收银系统与外卖平台库存」，上了活动前后的关键动作就是把这边的库存对齐：卖完及时下架，补货后再核对实物恢复上架，避免顾客下了单店里却没货。平台后台的账号、密码和改价权限归谁，你先当面向老板或助理问清，只做被授权的动作，不替别人登录后台。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>表1：门店线上平台盘点表（按门店实际逐行填）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>平台</th><th>是否开通</th><th>账号权限在谁</th><th>当前在做什么活动</th><th>库存谁来改</th></tr></thead><tbody><tr><td>外卖平台（美团、饿了么）</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>团购平台</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>短视频或本地生活</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>其他：____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>表2：商品卖点短文案填空卡（3 条，每条不超过 30 字）</strong></p>
+<ul><li>文案1（早餐场景）：<strong>__ 出炉的 </strong><strong>，</strong>__，配一杯热饮刚刚好。</li><li>文案2（口感用料）：用的是 <strong>__，咬开是 </strong><strong>，喜欢 </strong>__ 口味的朋友别错过。</li><li>文案3（分享场景）：一袋 <strong>__ 够 </strong>__ 个人分，下午茶或带回家都合适。</li></ul>
+<p><strong>话术：差评回复四步模板</strong></p>
+<blockquote><p>您好，非常抱歉这次让您失望了（道歉）。您提到的 <strong>__ 情况，我们已经核实（核实）。目前已 </strong>__（处理：退换、补发或加强出品检查）。方便的话请联系门店，我们想当面向您说明（跟进）。</p></blockquote></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：补拍一组产品近景，写 3 条卖点文案，核对套餐与实物。</li><li class="task-item">☐ 06:30–08:00：打开手机里能看到的线上门店页面，把已开通的平台、在售套餐、当前活动填进《线上平台盘点表》，没权限的标注清楚。</li><li class="task-item">☐ 09:30–13:30：在 09:30、11:30、13:30 拍照理柜时各顺手补拍 1 到 2 个产品的近景，整只加切面，存进手机相册的专门文件夹。</li><li class="task-item">☐ 11:00–12:00：用近景图对照在售套餐，逐项核对图上品项、数量与店里实际出品，不一致的记下来。</li><li class="task-item">☐ 13:30–14:00：写完 3 条卖点短文案，请早班同事读一遍是否顺口；14:00–15:00 交接时把不一致项和待确认问题写进交接本「待办」栏，现场向邹老板/助理确认：____。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>线上图和实物不符：顾客冲着图下单，到手失望就给差评，正确做法是实物拍摄、图实一致。</li><li>套餐门店做不出来：忙时配不齐、顾客等太久，正确做法是先问后场产能和人手，限量或限时段上。</li><li>差评不回或回怼：不回显得没人管，回怼把小事闹大，正确做法是四步回复，线下能解决的尽快解决。</li><li>上了活动不同步库存：线上照卖、线下没货，正确做法是活动前后把收银系统和外卖平台库存对齐。</li><li>没权限却去改平台后台：轻则改错活动，重则出权责纠纷，正确做法是只做被授权动作、先请示。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>盘点线上平台时，每个平台要记清哪四项？</li></ol>
+<p>答：有没有开通、账号权限在谁、现在在做什么活动、库存谁来改。</p>
+<ol><li>商品头图和卖点文案有什么硬要求？</li></ol>
+<p>答：头图用实物拍，拍清整只和切面；文案只写用料、口感、适合什么时候吃，不夸大。</p>
+<ol><li>顾客下单的套餐图上有 3 件、到手 2 件，问题出在哪一步？</li></ol>
+<p>答：出在套餐与实际出品没有逐项核对，上架前应把图上品项、数量与门店实际出品对一遍。</p>
+<ol><li>判断：看到差评要先在评论区解释「不是我们的问题」。</li></ol>
+<p>答：错。先核实事实，再按道歉、核实、处理、跟进四步回复，不争辩。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>记录项</th><th>我的填写</th></tr></thead><tbody><tr><td>门店已开通的线上平台</td><td>____</td></tr><tr><td>今天补拍的产品近景数量</td><td>____</td></tr><tr><td>写好的 3 条卖点短文案</td><td>____</td></tr><tr><td>套餐与实物不一致的地方</td><td>____</td></tr><tr><td>需向邹老板/助理确认的问题</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day16_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day16_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day16_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 Day17_周边竞品与客群调研。线上做得好不好，最终要和周边的店、周边的人比一比，先看清对手，再看清客人。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 28 · 多店协调与跨店调度｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 28</span></div>
+<h1 id="day28_多店协调与跨店调度">多店协调与跨店调度</h1>
+<div class="tags"><span class="tag date">Day 28 2027-01-26</span><span class="tag">第4周·多店督导与自我管理</span><span class="tag">有效字数 2226</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day28.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day28.mp3</span><span>晓晓</span><span>约 5 分 28 秒</span><span>1921 KB</span><a class="dl" href="audio/Day28.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能说出多店协调要同时管好的三件事：人、货、信息</li><li>能画出三店协调关系图并标出 2 个可能卡住的点</li><li>能说出开一次多店会议的 4 个环节</li><li>能按四步说清一次跨店冲突的处理顺序</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 多店协调就是三件事：人、货、信息</strong><br>老板规划以后可能让你负责 3 家店，那时候你的工作不再是盯一个柜台，而是让三家店的人和货动起来、信息对得上。通行做法是每天把三件事过一遍：人，哪家店今天缺人、谁能支援；货，哪家店缺什么、哪家有余、怎么调；信息，总部的通知、活动、新品有没有传到每一家。三件事里只要有一件卡住，三店的节奏就会乱。你具体管哪三家店、什么时候到位，以邹老板和助理的安排为准。</p>
+<p><strong>2. 跨店调货先记账，不靠一句「先拿去用」</strong><br>一家店卖断了，另一家还有余量，调货最快。麻烦往往出在账上：调了不记，月底盘点两家都对不上。通行做法是跨店调货也走清单：品项、数量、调出店、调入店、时间、谁经手，双方各留一份，两边库存同时改。分货的节奏也是同理，五家门店里新天地单独打包发货、早班清点华景店货品并打包发货，都是在同一个节奏里跑；哪家临时加量、哪家要减，提前一天说，别等装车前才讲。调货权限与是否允许跨店调货，SOP 没有写，先问清再动。</p>
+<p><strong>3. 人员支援和排班，早知道早安排</strong><br>人比货难调，货可以当天送，人临时调要打招呼、要适应新店。通行做法是每周排班出来时先看人手：哪家店周末缺人、哪家店有人能过去，提前三四天说，不让别人当天才接到通知。去支援的人要交代清三件事：去干什么、听谁安排、什么时候回。支援期间谁给他记考勤、算不算加班，这类事属于制度，SOP 没写，需向邹老板或助理确认，你按确认后的口径写进排班表。</p>
+<p><strong>4. 多店会议开短，开完有结论和责任人</strong><br>三家店人凑一次不容易，会议最怕开成长会。通行做法是四个环节就够：一是对数字，上周各家销量、报损、缺货各说一句；二是说问题，每家只提最堵的一件；三是定办法，每件事定谁做、何时完成、谁复查；四是传信息，公司的通知、活动、新品统一讲一遍。开会控制在半小时内，散会前把「谁、做什么、什么时候」复述一遍，会后发一条简短纪要。开会频次和由谁召集，以邹老板或助理的通知为准。</p>
+<p><strong>5. 冲突处理四步：听事实、看数据、定依据、留记录</strong><br>两家店争一批货、两个人对排班有意见，这类事以后会常遇到。通行做法是四步走：先听事实，双方各讲看到的情况，不打断不站队；再看数据，库存、销量、交接本记录摆出来；然后定依据，按标准或事先说好的规则定，不只凭谁声音大；最后留记录，结论、谁执行、谁确认写下来。四步里最难的是「定依据」：依据要事先存在，比如标准、排班表、分货清单，而不是临时拍脑袋。拿不准的，宁可请负责人定，不和稀泥，也不自己背锅。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>表1：三店协调关系图（用文字表写出，标出卡点）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>对象</th><th>管什么</th><th>我找谁对接</th><th>最可能卡在哪</th><th>卡住了怎么处理</th></tr></thead><tbody><tr><td>店一</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>店二</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>店三</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>职能（排班、订货、维修等）</td><td>____</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>表2：跨店调货记录（双方各留一份）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>品项</th><th>数量</th><th>调出店</th><th>调入店</th><th>时间与经手人</th></tr></thead><tbody><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>表3：冲突处理四步记录</strong></p>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>要写什么</th><th>这一次的记录</th></tr></thead><tbody><tr><td>听事实</td><td>双方各说了什么</td><td>____</td></tr><tr><td>看数据</td><td>库存、销量、交接本上的数</td><td>____</td></tr><tr><td>定依据</td><td>按哪条标准或哪张表定</td><td>____</td></tr><tr><td>留记录</td><td>谁执行、何时完成、谁确认</td><td>____</td></tr></tbody></table></div>
+<p><strong>表4：多店会议纪要（会后发一条）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>议题</th><th>结论</th><th>谁负责</th><th>何时完成</th></tr></thead><tbody><tr><td>____</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：画一张三店协调关系图，标出未来最可能卡住的 2 个点。</li><li class="task-item">☐ 06:30–08:00：清点华景店货品时，把今天分货用到的清单、经手人、发出时间记下来，作为协调关系图的素材。</li><li class="task-item">☐ 09:30–11:30：借拍照间隙写出三店协调关系图，人、货、信息各列一行，标出 2 个卡点。</li><li class="task-item">☐ 11:30–13:30：想一件本周分货里出现过的小问题，按「谁、何时、怎么改」写三句。</li><li class="task-item">☐ 14:00–15:00：当面交接时把调货清单的格式给晚班同事看，请对方提一句意见；调货权限、会议频次向邹老板/助理确认：____。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>三店之间和稀泥：谁都不敢得罪，问题越拖越大，正确做法是按标准定依据，拿不准请负责人定。</li><li>调货不记账：月底两家盘点都对不上，正确做法是一律走调货记录，双方各留一份。</li><li>开会没结论：开完就散，下周同样问题再来一次，正确做法是散会前定人、定时、定复查。</li><li>只传话不确认：话传到就走样，正确做法是重要信息补一条文字，请对方回一句「收到」。</li><li>拿一家店的经验硬套另外两家：忽视各家客流和排班不同，正确做法是先看数据，再定办法。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>多店协调要同时管好哪三件事？</li></ol>
+<p>答：人、货、信息。</p>
+<ol><li>跨店调货最容易出的问题是什么？怎么防？</li></ol>
+<p>答：调了不记账、两边库存对不上；走调货记录，写清品项、数量、调出调入店、时间与经手人，各留一份。</p>
+<ol><li>多店会议只开半小时，要含哪四个环节？</li></ol>
+<p>答：对数字、说问题、定办法、传信息，散会前复述谁做什么、什么时候。</p>
+<ol><li>冲突处理四步的顺序是什么？</li></ol>
+<p>答：听事实、看数据、定依据、留记录。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>记录项</th><th>我的填写</th></tr></thead><tbody><tr><td>我标出的卡点是什么</td><td>____</td></tr><tr><td>今天分货清单和经手人</td><td>____</td></tr><tr><td>本周分货那个问题怎么改</td><td>____</td></tr><tr><td>同事对调货清单提的意见</td><td>____</td></tr><tr><td>需向邹老板/助理确认的问题</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day28_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day28_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day28_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 Day29_用工留痕与自我保护。多店协调靠记录说话，跟人打交道更要有留痕意识，明天学怎么把口头的事落成文字。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

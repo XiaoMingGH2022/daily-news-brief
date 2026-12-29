@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 25 · 门店突发应急处理｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 25</span></div>
+<h1 id="day25_门店突发应急处理">门店突发应急处理</h1>
+<div class="tags"><span class="tag date">Day 25 2027-01-23</span><span class="tag">第4周·多店督导与自我管理</span><span class="tag">有效字数 2375</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day25.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day25.mp3</span><span>晓晓</span><span>约 5 分 34 秒</span><span>1959 KB</span><a class="dl" href="audio/Day25.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能说出停电时收银、冷柜、照明各自的第一步动作</li><li>能口述停电处置的先后顺序</li><li>能做出一张应急联系卡，要确认的项留白</li><li>能说出收银系统或外卖平台故障时不能做的 2 件事</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 停电：先保人、保冷、保账，别急着搬货</strong><br>店里突然一片黑，人最容易慌。通行做法是先看顾客有没有被吓到、门口有没有人进出，安抚一句，再按三个方向处理：照明方面，打开能用的应急照明或手电，把收银台和门口先照亮，顾客安全比找东西重要；冷柜方面，少开柜门，记下停电时刻和柜内温度，别急着把产品全搬出来；收银方面，能用的收银设备改用可用的方式继续结账，不能用的先手写记录，一笔都不漏。设备电源和总闸不要自己去动，等负责人来。</p>
+<p><strong>2. 停水：先查原因，再决定哪些活能继续</strong><br>早班开店要用水，清洗、拖地、备品都离不开。停水时先做两件事：看是整条街都停还是只有店里，是欠费、阀门还是管道问题，能看出来的记下来，看不出来的立刻报给负责人；同时把需要大量用水的活先停一停或者挪到恢复以后。洗手、接触裸卖产品这几个食安动作不能因为停水就省掉，店里备用水的存放位置和够不够用，平时就要向邹老板或助理问清。恢复供水后，先放水片刻再使用。</p>
+<p><strong>3. 设备故障：烤箱类设备出问题，先停用、报修、别拆</strong><br>烤箱、醒发箱、冷柜这类设备一出故障，影响的是一整天的出品。通行做法是先停止使用，能关的电源关掉，把故障现象记清楚：几点开始、什么响声、显示屏提示什么、哪一炉受影响，能拍照就拍照；然后马上报给负责人和维修方，<strong>不要自己拆机、不要反复重启硬撑</strong>。维修方的联系方式、保修找谁，需要邹老板或助理提供。故障期间出品怎么调整、缺的货怎么补，也要等负责人定，不自己拍板。</p>
+<p><strong>4. 收银系统或外卖平台故障：先记账，不乱改价、不关店</strong><br>收银系统卡住、外卖平台打不开，最怕的是钱对不上、单漏了。通行做法是：收银系统故障时，改用手写单，逐笔记清时间、品项、数量、金额和支付方式，能结的先结，恢复后第一时间补录核对；外卖平台出故障时，先看是网络、设备还是平台本身的问题，再联系平台客服，不在后台乱改价、不自己把店设成休息。故障开始和恢复的时刻都写进交接本，让晚班知道这段时间是怎么过的。</p>
+<p><strong>5. 客流突增与人员缺岗：先保关键岗位和已付的顾客</strong><br>早高峰突然来了一团人，或者当班有人临时不在，容易乱。通行做法是先定优先级：已经付了钱的顾客、正在排队的顾客先照顾到，收银和出品两个位置不能同时空着；手上的活按「顾客等着要的、会变质受影响的、其他」排序，后面的先放一放。确实人手不够，第一时间告诉负责人请求支援，不要自己硬扛到出餐变慢被投诉。支援从哪来、谁能临时调过来，需向邹老板或助理确认。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>表1：应急联系卡（能填的填，要确认的留白，拍成手机照片）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>类别</th><th>联系谁或哪个部门</th><th>号码或账号放在哪</th><th>我确认了吗</th></tr></thead><tbody><tr><td>供电故障</td><td>____</td><td>____</td><td>____</td></tr><tr><td>供水故障</td><td>____</td><td>____</td><td>____</td></tr><tr><td>设备维修（烤箱、冷柜等）</td><td>____</td><td>____</td><td>____</td></tr><tr><td>外卖平台客服</td><td>____</td><td>____</td><td>____</td></tr><tr><td>邹老板/助理</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>表2：突发情况处置顺序卡（一张卡记住先做什么）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>情形</th><th>先做什么</th><th>再做什么</th><th>不能做什么</th><th>先通知谁</th></tr></thead><tbody><tr><td>停电</td><td>安抚顾客、照亮收银与门口</td><td>看冷柜、记停电时刻、手写记账</td><td>不自己动电箱、不频繁开冷柜</td><td>____</td></tr><tr><td>停水</td><td>查是否整条街停水</td><td>停用水的活、保住洗手</td><td>不省掉洗手</td><td>____</td></tr><tr><td>设备故障</td><td>停用并关电源</td><td>记现象、拍照、报修</td><td>不拆机、不硬撑</td><td>____</td></tr><tr><td>收银或平台故障</td><td>手写记录每一笔</td><td>联系平台、查网络</td><td>不乱改价、不私设休息</td><td>____</td></tr><tr><td>客流突增或缺岗</td><td>先照顾已付款和排队的顾客</td><td>向负责人请求支援</td><td>不硬扛到出餐变慢</td><td>____</td></tr></tbody></table></div>
+<p><strong>话术：设备故障报修三句</strong></p>
+<blockquote><p>您好，我这里是嘉洲金典小糖沫沫店，几点几分发现哪台设备出现什么现象，现在已停用，麻烦您安排时间来看，工单号我记一下。</p></blockquote></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：做一张应急联系卡，要确认的留白，并口述停电处置顺序。</li><li class="task-item">☐ 06:30–08:00：开店检查水电设备时，留意电闸、总阀、冷柜温度显示的位置，各记一句。</li><li class="task-item">☐ 09:30–11:30：借拍照间隙把《应急联系卡》填上能确定的部分，不确定的留白，标注要问谁。</li><li class="task-item">☐ 11:30–13:30：对照《突发情况处置顺序卡》口述一遍停电处置，请同事听并指出漏的。</li><li class="task-item">☐ 14:00–15:00：当面交接时把联系卡上留白的项向邹老板/助理确认：____；确认不了的写进交接本「待办」栏，卡片拍一张存手机。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>慌里慌张不关设备电源：故障扩大还伤到人，正确做法是先停用、关电源再处理。</li><li>冷柜停电后频繁开门：冷气跑光、产品化冻损失更大，正确做法是少开门、记时刻和温度。</li><li>故障不报硬扛：小事拖成停售、挨投诉，正确做法是发现就报，把现象和时间记清楚。</li><li>手写单收银不记录：钱和账对不上，正确做法是逐笔写下时间、品项、金额、支付方式。</li><li>没有应急联系卡、擅自拆修设备：既耽误时间又担风险，正确做法是提前备卡，修由维修方来。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>店里突然停电，冷柜这一块第一件事做什么？</li></ol>
+<p>答：少开柜门，记下停电时刻和柜内温度，不急着把产品搬出来。</p>
+<ol><li>烤箱出现异响，正确做法是哪三步？</li></ol>
+<p>答：停止使用并关电源、记清现象拍照、马上报修；不拆机、不反复重启硬撑。</p>
+<ol><li>收银系统卡住不能用，这段时间怎么结账？</li></ol>
+<p>答：改用手写单，逐笔记时间、品项、数量、金额和支付方式，恢复后补录核对。</p>
+<ol><li>判断：外卖平台打不开，可以先把门店在后台设成休息对吗？</li></ol>
+<p>答：不对。先查网络和设备、联系平台客服，不自己把店设成休息，所有操作等负责人定。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>记录项</th><th>我的填写</th></tr></thead><tbody><tr><td>电闸、总阀、冷柜温度显示在哪</td><td>____</td></tr><tr><td>应急联系卡上哪些填好了、哪些留白</td><td>____</td></tr><tr><td>口述停电处置时漏了哪一步</td><td>____</td></tr><tr><td>今天问清的报修渠道</td><td>____</td></tr><tr><td>需向邹老板/助理确认的问题</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day25_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day25_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day25_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 Day26_经营日报周报与向上汇报。突发事能顶住，平时还要把 30 天学到的数变成老板一眼看懂的周报，明天讲怎么汇报。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

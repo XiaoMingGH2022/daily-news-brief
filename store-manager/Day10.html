@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 10 · 系统与外卖平台库存同步｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 10</span></div>
+<h1 id="day10_系统与外卖平台库存同步">系统与外卖平台库存同步</h1>
+<div class="tags"><span class="tag date">Day 10 2027-01-08</span><span class="tag">第2周·数据与经营</span><span class="tag">有效字数 2330</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day10.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day10.mp3</span><span>晓晓</span><span>约 5 分 45 秒</span><span>2024 KB</span><a class="dl" href="audio/Day10.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能说出早班在库存同步上要做的动作和先后顺序</li><li>能说清晚班 22:00 后同步系统与美团、饿了么库存的衔接点</li><li>能对照货架核对 3 个线上在售单品的库存并纠正</li><li>能按顺序排查一次线上库存与实际货架对不上的问题</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 早班要调库存：收银系统和外卖平台一起看</strong><br>早班九项职责里有一项是调整收银系统与外卖平台库存。通行做法是开店理货后先看货架：哪些品项缺货、哪些只剩少量、哪些新到货，再用收银系统把库存改准，然后同步到外卖平台。收银系统和外卖平台是两套账：一套管门店收款，一套管顾客手机下单，只改一个，另一边就出错。小糖沫沫用的收银系统、开通的外卖平台和你的后台账号，需向邹老板或助理确认，没权限时把缺货情况报给有权限的人改。</p>
+<p><strong>2. 晚班 22:00 后同步一次，早班要接得住</strong><br>按门店已有的店员 SOP，晚班在 22:00 后同步系统与美团、饿了么库存，同时还要分货到五个门店和做深度清洁。所以早班 06:30 上班时，系统里的数应该是昨晚 22:00 后同步的状态，再加上今早的开店变动。你早班要接住两件事：看昨晚有没有留下售罄、缺货的记录；按今早实际到货和上架情况再调整。不要以为晚班已经同步过就万事大吉，也不越界去替晚班做晚上的同步。</p>
+<p><strong>3. 线上有单线下无货，超卖是这样防的</strong><br>超卖就是外卖平台显示有货、顾客下了单，货架上却拿不出来。原因多是库存没跟着实际销售走：货卖了系统数没减，或者晚班已经卖完、平台没下架。通行做法有三条：卖到最后一个就在平台把该单品置为售罄；每次上货、补货、报损后都回头看平台数；限量或预订的品项，宁可少挂几个，不要多挂。假设平台显示还剩 3 个可颂、货架只剩 1 个，先把平台数改成 1，卖完立刻下架，并在交接本「缺货」栏写明。</p>
+<p><strong>4. 售罄要下架，恢复上架前先看实物</strong><br>售罄下架要手快，卖完就下，别等顾客下单后再打电话取消。恢复上架要眼实：先看货架上是不是真有货、有几个、新不新鲜，再改平台库存并恢复在售。通行做法是补货、上新之后集中做一次上架前核对。比如假设上午 10 点新到一批面包，先上架陈列、贴好标签，再回到平台把数量和状态改对，改完再看一眼确认页面，别改完就走。</p>
+<p><strong>5. 库存对不上，按先实物、再系统、后平台排查</strong><br>发现线上数和货架对不上，不要凭印象乱改，按顺序查。第一步看实物：货架上到底有几个、仓库里还有没有、有没有已售出未登记的。第二步看收银系统：销售记录、报损登记、到货入库是否都入账了。第三步看外卖平台：库存数、在售状态、是否参加过活动导致扣减规则不同。第四步才动手改数，改完把「改了什么、改成多少、为什么」写进交接本。平台后台谁能改、活动扣减怎么算，需向邹老板/助理确认。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>表1：线上在售单品库存核对表（对照货架逐项填）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>单品名称</th><th>平台显示数</th><th>货架实数</th><th>仓库实数</th><th>已改数／待确认</th></tr></thead><tbody><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>表2：售罄与恢复上架对照卡</strong></p>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>先做什么</th><th>再做什么</th><th>记在哪</th></tr></thead><tbody><tr><td>卖到最后一个</td><td>收银系统改数</td><td>外卖平台置为售罄</td><td>交接本缺货栏</td></tr><tr><td>补货或上新</td><td>上架陈列、贴标签</td><td>改数与恢复在售</td><td>交接本库存栏</td></tr><tr><td>报损下架</td><td>登记报损</td><td>平台下架该单品</td><td>报损登记表</td></tr><tr><td>平台数低于货架</td><td>先看实物是否真少</td><td>再查销售与到货记录</td><td>交接本待办栏</td></tr></tbody></table></div>
+<blockquote><p>排查四步口诀：先看实物，再查收银系统，后看外卖平台，最后改数并写明原因。</p></blockquote></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：早班跟做一次收银系统与外卖平台库存调整，对照货架核对 3 个线上在售单品，把售罄与待补货写进交接本。</li><li class="task-item">☐ 06:30–07:30：开店理货时记下缺货、少量、新到的品项；问清今天由谁负责改平台库存，平台账号和改数权限现场向邹老板/助理确认：____。</li><li class="task-item">☐ 07:30–09:30：跟做一次库存调整，在手机备忘录里记下改了哪几个单品、改前多少、改后多少、为什么改。</li><li class="task-item">☐ 09:30–11:30：对照货架和仓库，核对 3 个线上在售单品，填入《线上在售单品库存核对表》，对不上的先查记录再改。</li><li class="task-item">☐ 13:30–13:50：把今天售罄的单品、待补货的品项、库存对不上的原因写进交接本「缺货」「库存」「待办」栏，14:00 当面交接时逐条说明。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>线上卖完不下架：顾客下了单却拿不出货，既赔时间又伤口碑，正确做法是卖到最后一个就置为售罄。</li><li>只改收银系统不改外卖平台：两套账越差越多，正确做法是改完一边紧接着同步另一边，再回头看确认页。</li><li>库存凭印象改：没核对货架就填数，卖着卖着就对不上，正确做法是先看实物、再查记录、最后改数。</li><li>恢复上架不核对实物：平台上有货货架没有，等于自己制造超卖，正确做法是先看数量和新鲜度再恢复。</li><li>改完不复查：改错一位数可能一整天都在出错，正确做法是改完自己回看一眼，并在交接本留下记录。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>外卖平台显示还剩 3 个可颂，货架上只剩 1 个，第一步做什么？</li></ol>
+<p>答：先把平台库存改成 1，卖完立刻置为售罄，并写进交接本「缺货」栏。</p>
+<ol><li>晚班在几点之后同步系统与美团、饿了么库存？</li></ol>
+<p>答：22:00 后。早班 06:30 上班接的是昨晚同步后的状态，再按今早到货和上架情况调整。</p>
+<ol><li>线上库存和货架对不上，排查的先后顺序是什么？</li></ol>
+<p>答：先看实物，再查收银系统和到货、报损记录，后看外卖平台，最后改数并写明原因。</p>
+<ol><li>判断：晚班已经同步过库存，早班就不用再看平台了。</li></ol>
+<p>答：错。早班要按实际到货、上架、售罄情况再调整，并留意昨晚留下的缺货记录。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>记录项</th><th>我的填写</th></tr></thead><tbody><tr><td>今天改了哪几个单品的库存</td><td>____</td></tr><tr><td>核对 3 个线上单品的结果</td><td>____</td></tr><tr><td>售罄下架的单品</td><td>____</td></tr><tr><td>待补货的品项</td><td>____</td></tr><tr><td>需向邹老板/助理确认的问题</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day10_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day10_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day10_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 Day11_门店数据基础与经营日报。库存改准了，数才有底；明天把交接本、收银、盘点、报损里的数串起来，学会看 6 个基础指标。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>
