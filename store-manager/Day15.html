@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 15 · 接手后运营核查与本地引流｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 15</span></div>
+<h1 id="day15_接手后运营核查与本地引流">接手后运营核查与本地引流</h1>
+<div class="tags"><span class="tag date">Day 15 2027-01-13</span><span class="tag">第3周·营销客诉与接手巩固</span><span class="tag">有效字数 2289</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day15.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day15.mp3</span><span>晓晓</span><span>约 5 分 16 秒</span><span>1850 KB</span><a class="dl" href="audio/Day15.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能说出接手后运营核查的账、货、人三条线各要查什么</li><li>能说出小糖沫沫周边三公里内至少 3 类常来客群</li><li>能独立写出 1 条门口小黑板或推荐话术</li><li>能列出引流活动开做前必须先算清的 3 笔账</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 接手核查看三条线：账、货、人</strong><br>1 月 1 日接手到现在快两周了，核查不是去挑前任的错，而是把这个店的家底摸清楚。账这条线，看交接本的销售、库存、缺货、客诉、待办是不是每天写全，收银日结和交接本「销售」栏对不对得上；货这条线，看库存账实是否相符、报损有没有逐笔登记；人这条线，看排班谁上什么班，收银系统和外卖平台账号谁有权限。每条线各记一张核对记录，只写事实和待补项，不下结论。</p>
+<p><strong>2. 先看清门店周边三公里是谁在买</strong><br>烘焙店的客人绝大多数来自步行或骑车十来分钟的范围。你可以在早班站在门口多留意：早上 7 点到 9 点，多是赶时间的上班族和送孩子的家长；下午放学前后，多是学生和接娃的家长；周末则多是家庭客和逛街的街坊。把时段、人群、常买品项记下来，做任何引流都从这张客群表出发，而不是拍脑袋。</p>
+<p><strong>3. 社区与街坊引流：靠试吃、黑板和邻里口碑</strong><br>门口小黑板成本最低、更新最快，写清今天出炉什么、哪款适合当早餐、哪款适合带回家分享，字要大、话要短。试吃台放在不挡通行的位置，切小块、配牙签，有人经过就递上一句「刚出炉，尝一块」。对常来的街坊，可以请他们在邻居群、家长群里帮忙推荐一句。门口能不能摆黑板和试吃台、放在哪里，需向邹老板或助理确认，你先记下想法。</p>
+<p><strong>4. 会员群做的是复购，不是只发广告</strong><br>会员群的价值是让老客记得你。通行做法是每天发一两条有内容的提醒：今天几点出炉、明天有什么新品、哪款今天适合买，再配一张当天拍的产品图；群里有人问，尽量及时回复，别让问题沉底。新客怎么登记、怎么拉进群、群里能不能发优惠，SOP 没有写，你先按「多记录、少承诺」去做，把遇到的问题记下来当面问清。</p>
+<p><strong>5. 引流活动开做前，先算三笔账</strong><br>发券、打折、送试吃都有成本。第一笔是让利：假设一款面包售价 12 元、成本 6 元，打 8 折后卖 9.6 元，每个只赚 3.6 元，比原来少赚 2.4 元，卖 20 个就少赚 48 元。第二笔是赠品和试吃的损耗。第三笔是平台或活动的费用。算清楚「多卖多少个才补得回让利」，再决定做不做、做几天、要不要限量。真实成本、活动规则和权限，需向邹老板或助理确认，先用假设数字把方法练熟。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>表1：接手后运营核查三条线记录表（只写事实与待补项）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>核查线</th><th>查什么</th><th>我今天查到的事实</th><th>待补或待确认</th></tr></thead><tbody><tr><td>账</td><td>交接本五要素、收银日结与「销售」栏</td><td>____</td><td>____</td></tr><tr><td>货</td><td>库存账实、临期与报损登记</td><td>____</td><td>____</td></tr><tr><td>人</td><td>排班、收银系统与平台账号权限</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>话术1：门口小黑板三行模板（填空即用）</strong></p>
+<ul><li>第一行：今天 <strong>__ 时段出炉：</strong>__ 品项</li><li>第二行：这款适合 ____（早餐配牛奶、下午茶、带回家分享）</li><li>第三行：今日推荐 ____，数量有限，卖完为止</li></ul>
+<p><strong>话术2：路过街坊推荐话术（3 句）</strong></p>
+<blockquote><p>您好，刚出炉的，尝一小块。这款是今天卖得最好的，当早餐方便。您要是觉得合口，我帮您留一袋，看您方便的时候来拿。</p></blockquote>
+<p><strong>表2：引流活动前算账小表（用假设数字练手）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>要算的账</th><th>假设怎么填</th><th>算出来是多少</th></tr></thead><tbody><tr><td>让利：每份少赚多少乘以卖出份数</td><td>____</td><td>____</td></tr><tr><td>试吃与赠品损耗</td><td>____</td><td>____</td></tr><tr><td>平台或活动费用</td><td>____</td><td>____</td></tr><tr><td>要多卖多少份才补得回</td><td>____</td><td>____</td></tr></tbody></table></div></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：做好账、货、人三条线核对，写出黑板或推荐话术。</li><li class="task-item">☐ 06:30–08:30：开店后翻一遍昨天的交接本和收银日结，把「账」这条线的核对结果填进《三条线记录表》。</li><li class="task-item">☐ 09:30–11:30：逐区看货架与仓库，把临期、缺货、报损登记的情况填进「货」这条线；借拍照间隙留意进店的多是哪种客群，记下 3 类。</li><li class="task-item">☐ 13:30–13:50：写出黑板三行或推荐话术，先请早班同事读一遍，看能不能一听就懂；把「人」这条线的权限、排班疑问列清。</li><li class="task-item">☐ 14:00–15:00：当面交接时把三条线的待补项写进交接本「待办」栏；向邹老板/助理问清新客登记、入群方式和黑板摆放位置：____。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>一上来就发券打折：还没算清让利就撒券，卖得多也可能亏，正确做法是先按假设数算账、小范围试。</li><li>门口黑板试吃挡了通行、吵到邻居：引来投诉反而伤口碑，正确做法是留出通道、控制时段与音量。</li><li>会员群只发广告：群友很快设成免打扰，正确做法是出炉提醒、产品图、问答搭配着发。</li><li>只拉新不看复购：新客加了一堆、回头客没几个，正确做法是记下一周内回头的老客。</li><li>把接手后的核查当「不信任前任」去挑事：只会把关系搞僵，正确做法是只记事实和待补项。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>接手后运营核查的三条线是哪三条？各看什么？</li></ol>
+<p>答：账看交接本五要素和收银日结与销售栏是否对得上；货看库存账实、报损登记；人看排班和系统、平台权限。</p>
+<ol><li>门口小黑板第一行最该写清什么？</li></ol>
+<p>答：今天什么时段出炉什么品项，让路过的人一眼知道新不新鲜、买什么。</p>
+<ol><li>假设一款面包售价 12 元、成本 6 元，打 8 折卖，每卖一个少赚多少？</li></ol>
+<p>答：折后卖 9.6 元，每个赚 3.6 元，原来赚 6 元，每卖一个少赚 2.4 元。</p>
+<ol><li>会员群应该只发优惠券吗？为什么？</li></ol>
+<p>答：不是。只发优惠会被设免打扰，应搭配出炉提醒、产品图、问答，让老客记得你、愿意再来。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>记录项</th><th>我的填写</th></tr></thead><tbody><tr><td>账、货、人三条线今天各查到了什么</td><td>____</td></tr><tr><td>我记录的 3 类客群与常来时段</td><td>____</td></tr><tr><td>今天写好的黑板或话术，同事听得懂吗</td><td>____</td></tr><tr><td>引流活动前我还没算清的那笔账</td><td>____</td></tr><tr><td>需向邹老板/助理确认的问题</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day15_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day15_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day15_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 Day16_线上内容与团购运营。门口的人流做起来之后，怎么把线上的图、文案和套餐也做扎实，让顾客在手机上愿意下单。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>

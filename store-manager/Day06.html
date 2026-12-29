@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Day 06 · 产品知识与保质期管理｜储备店长30天学习库</title>
+<style>
+:root{--bg:#f6f3ee;--card:#ffffff;--ink:#1f2328;--muted:#6b6f76;--line:#e6e0d6;--accent:#b4532a;--accent-2:#8f3f1f;--accent-soft:#fbeee7;--ok:#1a7f37;--warn:#8a5a00;--warn-bg:#fff6dc;--radius:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.topbar .back{display:inline-flex;align-items:center;min-height:36px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:14px;font-weight:600;white-space:nowrap}
+.topbar .brand{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(31,35,40,.04)}
+.hero h1{margin:10px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.35;letter-spacing:.2px}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;letter-spacing:.5px}
+.badge.special{background:#7a4bbd}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:#f1ede6;color:#4a4f55;font-size:13px;line-height:1.7}
+.tags .tag.date{background:var(--accent-soft);color:var(--accent-2)}
+.audio-bar{display:flex;flex-direction:column;gap:10px}
+.audio-bar audio{width:100%;height:44px;display:block}
+.audio-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--muted)}
+.audio-line .dl{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.audio-line .dl[aria-disabled="true"]{opacity:.5;pointer-events:none;border-color:var(--muted);color:var(--muted)}
+.warnbox{padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:14px;font-weight:600}
+.toc h2,.card h2{font-size:17px;margin:0 0 10px}
+.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:6px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border-radius:10px;background:#faf8f4;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.toc a .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.section{scroll-margin-top:64px}
+.section h2{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft)}
+.section h2 .n{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:1.4em}
+.md li{margin:4px 0}
+.md li>p{margin:4px 0}
+.md h3,.md h4,.md h5{margin:14px 0 6px;line-height:1.45}
+.md h3{font-size:17px}.md h4{font-size:16px}.md h5{font-size:15px;color:var(--muted)}
+.md strong{color:#111}
+.md code{padding:1px 5px;border-radius:5px;background:#f1ede6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.md blockquote{margin:10px 0;padding:8px 12px;border-left:4px solid var(--accent);background:#faf6f2;border-radius:0 8px 8px 0;color:#3d4248}
+.md blockquote p{margin:0}
+.md hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.table-wrap table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px;line-height:1.6}
+.table-wrap th,.table-wrap td{padding:8px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);text-align:left;vertical-align:top}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+.table-wrap thead th{background:#faf6f2;font-weight:700;white-space:nowrap}
+.review-box{margin-top:12px;padding:12px;border:1px dashed var(--accent);border-radius:12px;background:#fffaf6}
+.review-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:8px}
+.review-head .hint{font-size:13px;color:var(--muted)}
+.review-box textarea{width:100%;min-height:150px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;color:var(--ink);background:#fff;resize:vertical}
+.review-box textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.review-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.review-actions button{min-height:42px;padding:8px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.review-actions button.ghost{background:#fff;color:var(--accent-2)}
+.review-actions button:active{transform:translateY(1px)}
+#review-status{font-size:13px;color:var(--muted)}
+.footer{margin-top:18px;text-align:center;font-size:13px;color:var(--muted);line-height:1.9}
+.footer code{font-size:12px;background:#eee9e1;padding:1px 6px;border-radius:5px}
+.footer .to-top{display:inline-block;margin-top:6px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-weight:600}
+/* 总目录 */
+.index-hero{padding:22px 18px}
+.index-hero h1{margin:8px 0 6px;font-size:clamp(22px,6.4vw,30px);line-height:1.35}
+.index-hero p{margin:6px 0;color:var(--muted);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:1.3em}
+.howto li{margin:5px 0}
+.stage-title{display:flex;align-items:center;gap:8px;margin:20px 0 6px;font-size:17px}
+.stage-title .bar{width:5px;height:20px;border-radius:3px;background:var(--accent)}
+.stage-note{color:var(--muted);font-size:13px;margin:0 0 6px}
+.daylist{display:grid;grid-template-columns:1fr;gap:8px}
+.day-card{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.day-card:hover{text-decoration:none;border-color:var(--accent);background:#fffaf6}
+.day-card .dnum{flex:0 0 auto;min-width:54px;padding:3px 8px;border-radius:8px;background:var(--accent-soft);color:var(--accent-2);font-weight:700;font-size:13px;text-align:center}
+.day-card.special .dnum{background:#f0e8fb;color:#5b2f99}
+.day-card .dbody{min-width:0;display:flex;flex-direction:column}
+.day-card .dtitle{font-weight:600;font-size:15px;line-height:1.5}
+.day-card .dmeta{font-size:12.5px;color:var(--muted)}
+.day-card.disabled{opacity:.55;background:#faf8f4}
+.day-card.disabled .dnum{background:#eee9e1;color:var(--muted)}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pill{padding:2px 10px;border-radius:999px;background:#f1ede6;font-size:13px;color:#4a4f55}
+@media (min-width:640px){.toc ol{grid-template-columns:1fr 1fr}.daylist{grid-template-columns:1fr 1fr}.card{padding:22px 24px}.wrap{padding:20px 20px 48px}}
+@media print{.topbar,.toc{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="back" href="index.html">← 返回总目录</a><span class="brand">嘉洲金典 · 储备店长30天学习库</span></header>
+<main class="wrap">
+<section class="hero card">
+<div><span class="badge">Day 06</span></div>
+<h1 id="day06_产品知识与保质期管理">产品知识与保质期管理</h1>
+<div class="tags"><span class="tag date">Day 06 2027-01-04</span><span class="tag">第1周·店员SOP实操</span><span class="tag">有效字数 2076</span></div>
+</section>
+<section class="audio-bar card" aria-label="音频">
+<audio controls preload="none" src="audio/Day06.mp3"></audio>
+<div class="audio-line"><span>🎧 音频 Day06.mp3</span><span>晓晓</span><span>约 5 分 00 秒</span><span>1758 KB</span><a class="dl" href="audio/Day06.mp3" download>下载 MP3</a></div>
+</section>
+<nav class="toc card" aria-label="本页目录"><h2>本页目录</h2><ol>
+<li><a href="#sec-1"><span class="n">01</span><span>今日学习目标</span></a></li>
+<li><a href="#sec-2"><span class="n">02</span><span>核心知识</span></a></li>
+<li><a href="#sec-3"><span class="n">03</span><span>实操模板/清单</span></a></li>
+<li><a href="#sec-4"><span class="n">04</span><span>今日现场任务</span></a></li>
+<li><a href="#sec-5"><span class="n">05</span><span>避坑提醒</span></a></li>
+<li><a href="#sec-6"><span class="n">06</span><span>自测题</span></a></li>
+<li><a href="#sec-7"><span class="n">07</span><span>今日复盘记录模板</span></a></li>
+<li><a href="#sec-8"><span class="n">08</span><span>明日预告</span></a></li>
+</ol></nav>
+<article class="section card" id="sec-1">
+<h2><span class="n">01</span><span>今日学习目标</span></h2>
+<div class="md"><ul><li>能说出门店在售的主要产品品类</li><li>能抄下 5 个在售产品的保质期与储存条件做成小卡</li><li>能用看日期、算天数、看状态识别临期品</li><li>能说出接触食品前要做的食安基本动作</li></ul></div>
+</article>
+<article class="section card" id="sec-2">
+<h2><span class="n">02</span><span>核心知识</span></h2>
+<div class="md"><p><strong>1. 产品品类以实际在售为准，先抄标签</strong><br>面包、蛋糕、西点这些大类各地叫法不同，小糖沫沫在售什么、分几类，以柜面和标签为准，别凭以前在别的店见过就下结论。今天选 5 个在售产品，抄下标签上的品名、保质期和储存条件，做成随身小卡。挑的时候柜台、货架、主推位各选一两款，常温和需要冷藏的都覆盖到；品类认不全不丢人，问清、抄下、记住才是本事。小卡做好后请带班同事看一眼，有抄错的当场改。</p>
+<p><strong>2. 保质期和储存条件以标签和包装为准</strong><br>同一款面包，常温、冷藏、冷冻的保质期可能不一样。判断能不能卖，只看标签和包装上写的保质期与储存条件，不凭经验说这个能放三天。标签写常温的放阴凉干燥处，写冷藏的放冷藏柜，放错地方坏得更快。每天开店后、补货时都顺手扫一眼标签日期，别等顾客问起才去看。标签掉了、字迹看不清的，别凭记忆猜，问清再记。</p>
+<p><strong>3. 临期识别：先看日期，再算天数，后看状态</strong><br>先找包装上的生产日期和保质期，算一算到今天还剩多久；再看外观、气味、包装是否完好。今天到期和明天到期是两回事，今天到期就按临期处理，不能写成明天到期，及时放外侧，别拖到过期变成报损。外观别只扫一眼：包装有没有鼓包、破损，表面有没有霉点、变色，闻起来有没有异味，有一项不对就单独放出来报告，判断不了的品项宁可先放一边问清楚，也别放回柜里。</p>
+<p><strong>4. 过期不上架，处理方式先问清</strong><br>过了保质期的产品一律不上架、不售卖，放到待处理区并报告。待处理区写清什么品项、几个、哪天放的、为什么放，别和正常售卖的产品混在一起，免得忙起来拿错。报告给谁、怎么报告，先问清再照做。处理方式是报损、退回还是其他，需向邹老板或助理确认，没问清前不自己决定。</p>
+<p><strong>5. 食安基本动作：洗手、工具归位、裸卖品防护</strong><br>接触裸卖面包前先洗手；夹子、托盘用完放回原位；裸卖产品要有遮挡，不直接暴露在灰尘和顾客随手触碰的地方。洗手用流动水和洗手液，揉搓到位再冲干净；抹布、夹子脏了及时换洗，打喷嚏或处理垃圾之后要重新洗手。顾客看得见的地方要格外小心，柜台上的夹子、托盘随时保持干净。这些是通行做法，门店具体怎么做需向邹老板或助理确认。</p></div>
+</article>
+<article class="section card" id="sec-3">
+<h2><span class="n">03</span><span>实操模板/清单</span></h2>
+<div class="md"><p><strong>在售产品保质期小卡（抄标签，选 5 个）</strong></p>
+<div class="table-wrap"><table><thead><tr><th>品名</th><th>保质期</th><th>储存条件</th><th>抄自哪个标签</th><th>问清了吗</th></tr></thead><tbody><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr><tr><td>____</td><td>____</td><td>____</td><td>____</td><td>____</td></tr></tbody></table></div>
+<p><strong>临期识别检查卡</strong></p>
+<div class="table-wrap"><table><thead><tr><th>步骤</th><th>看什么</th><th>要点</th><th>打勾</th></tr></thead><tbody><tr><td>一看</td><td>生产日期与保质期</td><td>把剩余天数算清楚</td><td>____</td></tr><tr><td>二算</td><td>今天到期的单独标出</td><td>今天到期不写成明天</td><td>____</td></tr><tr><td>三看</td><td>外观、气味、包装</td><td>无异常、包装完好</td><td>____</td></tr><tr><td>四记</td><td>临期品位置与处理</td><td>放外侧，记进交接本</td><td>____</td></tr></tbody></table></div>
+<p><strong>问储存条件的话术</strong>：“这款标签上写得不太清楚，常温能放到什么时候、要不要冷藏？麻烦您帮我确认一下。”</p></div>
+</article>
+<article class="section card" id="sec-4">
+<h2><span class="n">04</span><span>今日现场任务</span></h2>
+<div class="md"><ul><li class="task-item">☐ 总任务：抄 5 个在售产品的保质期与储存条件做小卡，查一次临期区。</li><li class="task-item">☐ 06:30–07:30：开店后先到临期区看一遍，把快到期的品项和日期记下来。</li><li class="task-item">☐ 上午：选 5 个在售产品，抄下标签上的品名、保质期、储存条件，做成手机小卡，证据是 5 行小卡。</li><li class="task-item">☐ 中午前：把抄卡时拿不准的储存要求逐条问清；裸卖品怎么防护、工具怎么清洗需向邹老板/助理确认，现场问清后把答复补进小卡。</li><li class="task-item">☐ 15:00 前：再查一次临期区，临期品放外侧，今天到期的单独标出并写进交接本，证据是手机小卡和交接本记录。</li></ul></div>
+</article>
+<article class="section card" id="sec-5">
+<h2><span class="n">05</span><span>避坑提醒</span></h2>
+<div class="md"><ul><li>凭经验说保质期：记错一天就可能卖出过期品；只认标签和包装。</li><li>把今天到期说成明天到期：误判一天，过期品就上了架；到期日当天按临期处理。</li><li>储存条件拍脑袋：该冷藏的放了常温，坏得更快；按标签写，不确定就问清。</li><li>过期品放回柜：顾客吃坏肚子事就大了；过期一律不上架，放待处理区报告。</li><li>不洗手直接碰裸卖产品：顾客看在眼里不放心；接触前先洗手，工具用完归位。</li></ul></div>
+</article>
+<article class="section card" id="sec-6">
+<h2><span class="n">06</span><span>自测题</span></h2>
+<div class="md"><ol><li>保质期和储存条件以什么为准？</li></ol>
+<p>答：以产品标签和包装上写的为准，不凭经验说。</p>
+<ol><li>今天到期的面包，能写成明天到期吗？</li></ol>
+<p>答：不能。今天到期就按临期处理，放外侧优先卖。</p>
+<ol><li>过了保质期的产品怎么处理？</li></ol>
+<p>答：一律不上架、不售卖，放待处理区并报告；处理方式需向邹老板或助理确认。</p>
+<ol><li>接触裸卖面包前和用完工具后，各有一个什么动作？</li></ol>
+<p>答：接触前先洗手；工具用完放回原位，裸卖品要有遮挡。</p>
+<ol><li>门店主要产品品类怎么确定？</li></ol>
+<p>答：以门店实际在售和标签为准，不照搬别的店的经验。</p></div>
+</article>
+<article class="section card" id="sec-7">
+<h2><span class="n">07</span><span>今日复盘记录模板</span></h2>
+<div class="md"><div class="table-wrap"><table><thead><tr><th>复盘项目</th><th>我的记录</th></tr></thead><tbody><tr><td>今天抄了哪 5 个产品的保质期与储存条件</td><td>____</td></tr><tr><td>临期区检查发现的品项</td><td>____</td></tr><tr><td>哪个储存要求还没问清</td><td>____</td></tr><tr><td>需向邹老板/助理确认</td><td>____</td></tr><tr><td>明天上班第一件要做的事</td><td>____</td></tr></tbody></table></div></div>
+<div class="review-box" data-key="Day06_review"><div class="review-head"><strong>✍️ 我的复盘记录（本机暂存）</strong><span class="hint">只保存在这台设备的浏览器里（localStorage 键 Day06_review），不会上传、不会同步</span></div><textarea id="review-input" data-key="Day06_review" placeholder="照着上面的模板，把今天的销售/库存/缺货/客诉/待办写在这里……" aria-label="今日复盘记录"></textarea><div class="review-actions"><button type="button" id="btn-save">保存到本机</button><button type="button" id="btn-copy" class="ghost">导出复制</button><button type="button" id="btn-clear" class="ghost">清空</button><span id="review-status" class="hint" role="status"></span></div></div>
+</article>
+<article class="section card" id="sec-8">
+<h2><span class="n">08</span><span>明日预告</span></h2>
+<div class="md"><p>明天是 1 月 5 日周二，学 Day07_报损登记与食安底线，把临期和报损分清，把每一笔损耗记明白。</p></div>
+</article>
+<footer class="footer">
+<div>知识库版本指纹 <code>8b772fd27a26</code></div>
+<div>本页为离线可用的静态学习页 · 生成于 2026-12-29T19:38:13+08:00</div>
+<a class="to-top" href="index.html">← 返回 30 天总目录</a>
+</footer>
+</main>
+<script>
+(function(){
+  var TA=document.getElementById('review-input');
+  if(!TA){return;}
+  var KEY=TA.getAttribute('data-key')||'review';
+  var st=document.getElementById('review-status');
+  function setStatus(t){ if(st){ st.textContent=t; } }
+  function ts(){ try{ return new Date().toLocaleTimeString(); }catch(e){ return ''; } }
+  function load(){
+    try{
+      var v=window.localStorage.getItem(KEY);
+      if(v!==null&&v!==undefined){ TA.value=v; setStatus('已载入本机暂存（'+v.length+' 字，仅本机）'); }
+      else { setStatus('本机暂无暂存；内容只保存在这台设备的浏览器里，不会上传'); }
+    }catch(e){ setStatus('本机存储不可用，填写内容不会被保存'); }
+  }
+  function save(silent){
+    try{
+      window.localStorage.setItem(KEY, TA.value);
+      if(!silent){ setStatus('已保存到本机（'+ts()+'，'+TA.value.length+' 字），不会上传'); }
+      return true;
+    }catch(e){ setStatus('保存失败：本机存储不可用'); return false; }
+  }
+  function copyText(){
+    var text=TA.value;
+    if(!text){ setStatus('还没有可复制的内容'); return; }
+    function fallback(){
+      TA.focus(); TA.select();
+      var ok=false;
+      try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+      if(ok){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); } else { setStatus('复制失败：请长按文本框手动全选复制'); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ setStatus('已导出复制到剪贴板（'+text.length+' 字）'); }, fallback);
+    } else { fallback(); }
+  }
+  var b1=document.getElementById('btn-save');
+  var b2=document.getElementById('btn-copy');
+  var b3=document.getElementById('btn-clear');
+  if(b1){ b1.addEventListener('click', function(){ save(false); }); }
+  if(b2){ b2.addEventListener('click', copyText); }
+  if(b3){ b3.addEventListener('click', function(){
+    if(!TA.value){ setStatus('已经是空的'); return; }
+    if(!window.confirm('确定清空本机的复盘暂存吗？清空后无法恢复。')){ return; }
+    TA.value='';
+    try{ window.localStorage.removeItem(KEY); }catch(e){}
+    setStatus('已清空本机暂存');
+  }); }
+  TA.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&e.key==='s'){ e.preventDefault(); save(false); }
+  });
+  load();
+})();
+</script>
+</body>
+</html>
